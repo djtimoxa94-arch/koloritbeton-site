@@ -1344,10 +1344,11 @@
     else if (a.dataset.goal) track(a.dataset.goal);
   });
   // Единицы измерения по разделам каталога (м² — плитка/брусчатка/панели, шт. — бордюры/проступи)
-  const UNIT = { bruschatka: "м²", plitka: "м²", bordyury: "шт.", prostupi: "шт.", paneli: "м²" };
+  const UNIT = { bruschatka: "м²", plitka: "м²", bordyury: "шт.", prostupi: "шт.", paneli: "м²", plity: "м²" };
   const CATS = {
     bruschatka: { label: "Брусчатка", unit: "м²" }, plitka: { label: "Тротуарная плитка", unit: "м²" },
-    bordyury: { label: "Бордюры", unit: "шт." }, prostupi: { label: "Проступи", unit: "шт." }, paneli: { label: "Фасадные панели", unit: "м²" }
+    bordyury: { label: "Бордюры", unit: "шт." }, prostupi: { label: "Проступи", unit: "шт." }, paneli: { label: "Фасадные панели", unit: "м²" },
+    plity: { label: "Плиты мощения", unit: "м²" }
   };
   let catOrder = Object.keys(CATS);
 
@@ -1999,7 +2000,7 @@
 
   /* ---------- каталог из Google Таблицы (File → Share → Publish to web → CSV) ---------- */
   /* SHEET-PARSER:BEGIN */
-  const BUILTIN_LABELS = { "Брусчатка": "bruschatka", "Тротуарная плитка": "plitka", "Бордюры": "bordyury", "Бордюры и водосток": "bordyury", "Проступи": "prostupi", "Фасадные панели": "paneli" };
+  const BUILTIN_LABELS = { "Брусчатка": "bruschatka", "Тротуарная плитка": "plitka", "Бордюры": "bordyury", "Бордюры и водосток": "bordyury", "Проступи": "prostupi", "Фасадные панели": "paneli", "Плиты мощения": "plity" };
   const catKey = (label) => { if (BUILTIN_LABELS[label]) return BUILTIN_LABELS[label]; let h = 5381; for (const ch of label) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return "c" + h.toString(36); };
   function parseCSVText(t, d) {
     t = t.replace(/^\ufeff/, ""); const rows = []; let row = [], f = "", q = false;
