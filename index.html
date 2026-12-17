@@ -26,9 +26,9 @@
   <meta property="og:title" content="Тротуарная плитка в Гродно — Koloritbeton">
   <meta property="og:description" content="Собственное производство, калькулятор, доставка по Гродно и области.">
   <meta property="og:url" content="https://djtimoxa94-arch.github.io/koloritbeton-site/">
-  <meta property="og:image" content="https://djtimoxa94-arch.github.io/koloritbeton-site/img/hero-bg.jpg">
-  <meta property="og:image:width" content="1672">
-  <meta property="og:image:height" content="941">
+  <meta property="og:image" content="https://djtimoxa94-arch.github.io/koloritbeton-site/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -718,6 +718,117 @@
       .animate-on-scroll { opacity: 1; transform: none; }
     }
   </style>
+  <style id="design-v2">
+    /* ---- Koloritbeton design pass 2026-12: editorial, material-first ---- */
+    :root {
+      --accent: #c98a5c;
+      --accent-strong: #9c5530;
+      --accent-strong-hover: #874627;
+      --accent-text: #8a4a26;
+      --line-light: rgba(23,22,21,0.10);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.06);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.10);
+      --r-lg: 18px; --r-xl: 26px;
+    }
+    ::selection { background: #9c5530; color: #fff; }
+    body { letter-spacing: -0.005em; }
+    .eyebrow { display: none !important; }
+    .hero-badge-quality { display: none !important; }
+    .hero-scroll-hint { display: none; }
+    .hero-bottom { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 20px var(--gutter); background: linear-gradient(180deg, rgba(19,18,16,0.35), rgba(19,18,16,0.92)); }
+    .feature { padding: 0 22px; border-right-color: rgba(255,255,255,0.10); font-size: 0.82rem; line-height: 1.35; }
+    .feature svg { width: 22px; height: 22px; opacity: 0.9; }
+    .hero h1 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; max-width: 900px; text-shadow: 0 2px 28px rgba(0,0,0,0.35); }
+    .hero h1 .hl { color: #e7a87a; }
+    .hero-lead { color: rgba(255,255,255,0.82); max-width: 44ch; }
+    .btn { border-radius: 12px; }
+    .hero .btn-primary { box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+    .site-header { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .site-header.scrolled { background: rgba(19,18,16,0.86); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+    .desktop-nav a { letter-spacing: 0; }
+    /* No identical fades on every section: hero entrance + hover states stay */
+    .animate-on-scroll { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .animate-on-scroll.visible .color-card, .animate-on-scroll.visible .service-card, .animate-on-scroll.visible .work-card, .animate-on-scroll.visible .checks li, .animate-on-scroll.visible .tab-content.active .card { animation: none !important; }
+    .section-intro { margin-bottom: clamp(32px, 4vw, 56px); max-width: 820px; }
+    .section-intro h2, .works h2, .contact-copy h2, .about-text h2, section h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+    .section-intro p { max-width: 56ch; }
+    .catalog-tools { margin-bottom: 20px; gap: 10px 12px; }
+    .search-box input, #catSort { border-radius: 12px; border-color: rgba(23,22,21,0.14); font-size: 0.95rem; }
+    .search-box input:focus-visible, #catSort:focus-visible { border-color: var(--accent-text); box-shadow: 0 0 0 3px rgba(156,85,48,0.18); outline: none; }
+    .chips .chip { border-radius: 10px; }
+    .tabs { gap: 8px; }
+    .tab-btn { border-radius: 12px; border-color: rgba(23,22,21,0.12); font-weight: 600; }
+    .tab-btn.active { background: #171615; border-color: #171615; }
+    .product-grid { gap: 24px; }
+    .card { border-radius: 18px; border: 1px solid rgba(23,22,21,0.08); box-shadow: none; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(23,22,21,0.10); border-color: rgba(156,85,48,0.35); }
+    .card-body { padding: 22px 22px 20px; }
+    .card-body h3 { letter-spacing: -0.015em; font-size: 1.12rem; }
+    .card-specs { color: #6f6a62; font-size: 0.83rem; }
+    .card-prices { background: transparent; border: 0; border-top: 1px solid rgba(23,22,21,0.08); border-radius: 0; padding: 12px 0 2px; margin-bottom: 16px; }
+    .price-row { font-variant-numeric: tabular-nums; padding: 3px 0; }
+    .btn-primary, .hero .btn-primary { box-shadow: 0 8px 22px rgba(0,0,0,0.22) !important; }
+    .btn-primary:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.28) !important; }
+    .floating-call { background: var(--accent-strong) !important; box-shadow: 0 10px 24px rgba(0,0,0,0.35) !important; animation: none !important; }
+    .floating-call:hover { transform: scale(1.05); }
+    .error-hint { color: #b42318; }
+    .form .error-hint { color: #ff9d8a; }
+    .modal-close { color: #5f5b55; }
+    .modal-content p { color: #4a463f; }
+    .cart-item-info small { color: #5c5852; }
+    .card-badge { position: absolute; top: 14px; left: 14px; background: rgba(19,18,16,0.78); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; z-index: 10; backdrop-filter: blur(6px); }
+    .card-controls { margin-bottom: 14px; }
+    .card-controls select, .card-controls input { border-radius: 10px; border-color: rgba(23,22,21,0.14); }
+    .card-more { font-size: 0.82rem; color: var(--accent-text); text-underline-offset: 3px; }
+    .calc-card { background: linear-gradient(180deg, #1e1c19, #141311); border: 1px solid rgba(255,255,255,0.07); border-radius: 26px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); padding: clamp(24px, 3.5vw, 48px); }
+    .calc-group input, .calc-group select { background: #0f0e0c; border-color: rgba(255,255,255,0.10); border-radius: 12px; }
+    .calc-result-box { background: var(--accent-strong); border-radius: 20px; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+    .calc-res-title { letter-spacing: 0.02em; text-transform: none; font-size: 0.95rem; }
+    .calc-res-row b { font-variant-numeric: tabular-nums; }
+    .calc-result-box .btn-outline[style*="background:#fff"] { border-radius: 12px; }
+    .dgrid { gap: 16px; }
+    .dcard { background: #1c1a17; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 24px; box-shadow: none; }
+    .dcard h3 { font-size: 0.98rem; letter-spacing: -0.01em; }
+    .dcard .dprice { color: var(--accent); font-size: 1.3rem; }
+    .dnote { color: rgba(255,255,255,0.62); font-size: 0.88rem; }
+    .faq { max-width: 920px; }
+    .faq details { border-radius: 14px; border-color: rgba(23,22,21,0.10); background: #fff; }
+    .faq summary { font-weight: 600; min-height: 60px; padding: 14px 22px; }
+    .faq details p { color: #4d4942; }
+    .works-grid { gap: 20px; }
+    .work-card { border-radius: 18px; border-color: rgba(255,255,255,0.08); box-shadow: none; }
+    .services-grid { gap: 20px; }
+    .service-card { background: #fff; border: 1px solid rgba(23,22,21,0.07); border-radius: 18px; padding: 32px; box-shadow: none; }
+    .service-card:hover { box-shadow: 0 18px 40px rgba(23,22,21,0.08); }
+    .service-icon { border-radius: 12px; background: rgba(156,85,48,0.08); }
+    .service-price { font-size: 1.35rem; letter-spacing: -0.02em; }
+    .about-grid { gap: clamp(32px, 5vw, 64px); align-items: start; }
+    .worktime { border-radius: 18px; border-color: rgba(23,22,21,0.07); box-shadow: none; padding: 36px; }
+    .social-links { gap: 10px; }
+    .social-links a, .msgr.viber, .msgr.tg, .msgr.wa { background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.14) !important; color: #fff !important; padding: 12px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; min-height: 44px; }
+    .social-links a:hover, .msgr.viber:hover, .msgr.tg:hover, .msgr.wa:hover { background: var(--accent-strong) !important; border-color: var(--accent-strong) !important; }
+    .form { background: #1b1917; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: clamp(24px, 3vw, 36px); }
+    .form h3 { font-size: 1.4rem; letter-spacing: -0.02em; }
+    .form p { color: rgba(255,255,255,0.6); }
+    .form input, .form textarea { background: #121110; border-color: rgba(255,255,255,0.10); border-radius: 12px; }
+    .form input:focus-visible, .form textarea:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,138,92,0.20); outline: none; }
+    .form .btn-primary { border-radius: 12px; min-height: 52px; }
+    .map-wrapper { border-radius: 18px; }
+    .faq summary:focus-visible, .modal-close:focus-visible, .close-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    footer { background: #0c0b0a; }
+    .toast { border-radius: 12px !important; font-size: 0.9rem; }
+    @media (max-width: 900px) {
+      .hero h1 { letter-spacing: -0.03em; }
+      .hero-bottom { display: none; }
+      .card-body { padding: 18px; }
+      .calc-card { border-radius: 20px; }
+    }
+    @media (max-width: 600px) {
+      .card { border-radius: 16px; }
+      .service-card, .form, .worktime, .faq details { border-radius: 14px; }
+      .social-links a, .msgr.viber, .msgr.tg, .msgr.wa { padding: 10px 14px; font-size: 0.82rem; }
+    }
+  </style>
   <noscript><style>.animate-on-scroll { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какую толщину плитки выбрать?", "acceptedAnswer": {"@type": "Answer", "text": "Для пешеходных дорожек и садовых зон обычно берут 30–40 мм. Для площадок и проезда легковых автомобилей — 50–60 мм. Для участков с тяжёлой техникой нужны большая толщина и особое основание. Это ориентиры: точный подбор зависит от нагрузки, и менеджер поможет с выбором."}}, {"@type": "Question", "name": "Сколько плитки заказывать?", "acceptedAnswer": {"@type": "Answer", "text": "Посчитайте площадь (длина × ширина) и добавьте запас 5–15 % на подрезку: чем сложнее форма и рисунок укладки, тем больше запас. Калькулятор на сайте делает это автоматически и показывает ориентировочные вес и стоимость."}}, {"@type": "Question", "name": "Чем отличаются серая, цветная и мраморная плитка?", "acceptedAnswer": {"@type": "Answer", "text": "Серая — базовое исполнение. Цветная и мраморная — декоративные варианты с другим внешним видом, они обычно стоят дороже. Цвет на экране условный, поэтому оттенок лучше уточнять по образцам у менеджера."}}, {"@type": "Question", "name": "Что нужно для укладки?", "acceptedAnswer": {"@type": "Answer", "text": "Плитку укладывают на подготовленное и уплотнённое основание, например из щебня и песка. Толщина слоёв зависит от нагрузки и грунта. Перед заказом можно проконсультироваться по телефону."}}, {"@type": "Question", "name": "Как работает доставка и сколько машин нужно?", "acceptedAnswer": {"@type": "Answer", "text": "Мы доставляем по Гродно и области. Калькулятор показывает ориентировочный вес заказа, по нему можно прикинуть количество рейсов. Точную стоимость и сроки подтверждает менеджер."}}, {"@type": "Question", "name": "Как оформить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите плитку в каталоге или калькуляторе, добавьте в корзину и отправьте заявку. Менеджер перезвонит, подтвердит наличие, стоимость и сроки. Можно также позвонить или написать в мессенджер."}}]}
@@ -773,7 +884,7 @@
   <div class="hero-shade"></div>
   <div class="hero-content">
     <div class="eyebrow"><span data-i18n="hero-subtitle">ПРЕМИАЛЬНОЕ КАЧЕСТВО</span><i></i></div>
-    <h1 data-i18n="hero-title">Тротуарная плитка<br>собственного производства<br>в Гродно</h1>
+    <h1 data-i18n="hero-title">Тротуарная плитка<br>собственного производства<br><span class="hl">в Гродно</span></h1>
     <p class="hero-lead" data-i18n="hero-lead">Надёжное покрытие для вашего дома на долгие годы</p>
     <div class="hero-buttons">
       <a class="btn btn-primary" href="#catalog" data-i18n="btn-catalog">Посмотреть каталог <b>→</b></a>
@@ -1025,10 +1136,10 @@
       <form class="form" id="tgForm">
         <h3 data-i18n="form-title">Оставить заявку</h3>
         <p data-i18n="form-text">Мы свяжемся с вами в ближайшее время</p>
-        <input type="text" id="userName" autocomplete="name" placeholder="Ваше имя" data-i18n-placeholder="form-name" required>
-        <input type="tel" inputmode="tel" autocomplete="tel" id="userPhone" placeholder="+375 (__) ___-__-__" data-i18n-placeholder="form-phone" required>
+        <input type="text" id="userName" autocomplete="name" placeholder="Ваше имя" aria-label="Ваше имя" data-i18n-placeholder="form-name" required>
+        <input type="tel" inputmode="tel" autocomplete="tel" id="userPhone" placeholder="+375 (__) ___-__-__" aria-label="Телефон" data-i18n-placeholder="form-phone" required>
         <div class="error-hint" id="phoneError" data-i18n="error-phone">Введите номер полностью: +375 (XX) XXX-XX-XX</div>
-        <textarea id="userMsg" rows="3" placeholder="Сообщение" data-i18n-placeholder="form-msg"></textarea>
+        <textarea id="userMsg" rows="3" placeholder="Сообщение" aria-label="Сообщение" data-i18n-placeholder="form-msg"></textarea>
         <label class="consent"><input type="checkbox" id="consent" required><span>Согласен на обработку персональных данных в соответствии с <a href="#" onclick="openPolicy(event)">политикой конфиденциальности</a></span></label>
         <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
         <button type="submit" class="btn btn-primary" data-i18n="form-button">Отправить заявку</button>
@@ -1068,7 +1179,7 @@
     <button type="button" class="modal-close" aria-label="Закрыть" onclick="closeCartModal(event)">&times;</button>
     <h2>Ваша корзина</h2>
     <div id="cartItemsList" style="max-height: 300px; overflow-y: auto; margin-bottom: 24px;">
-      <p style="color:#777; text-align:center; padding: 24px 0;">Корзина пуста</p>
+      <p style="color:#5f5b55; text-align:center; padding: 24px 0;">Корзина пуста</p>
     </div>
     <div class="cart-total-section">
       <span>Итого:</span>
@@ -1080,7 +1191,7 @@
       <input type="tel" id="cartPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required style="margin-bottom: 16px; border: 1px solid #ddd; border-radius: var(--r-sm);">
       <div class="error-hint" id="cartPhoneError">Введите номер полностью: +375 (XX) XXX-XX-XX</div>
       <button type="button" class="link-btn" style="display:block; margin:0 auto var(--space-3);" onclick="printQuote('cart')">Скачать смету (PDF)</button>
-      <p style="font-size:var(--fs-xs); color:#777; margin-bottom:12px;">Отправляя заказ, вы соглашаетесь с <a href="#" onclick="openPolicy(event)" style="text-decoration:underline;">политикой конфиденциальности</a>.</p>
+      <p style="font-size:var(--fs-xs); color:#5f5b55; margin-bottom:12px;">Отправляя заказ, вы соглашаетесь с <a href="#" onclick="openPolicy(event)" style="text-decoration:underline;">политикой конфиденциальности</a>.</p>
       <button class="btn btn-primary" style="width: 100%;" onclick="submitCartOrder()">Отправить заказ</button>
     </div>
   </div>
@@ -1108,7 +1219,7 @@
   <div class="modal-content" onclick="event.stopPropagation()">
     <button type="button" class="modal-close" aria-label="Закрыть" onclick="closePolicy(event)">&times;</button>
     <h2 data-i18n="modal-policy-title">Политика конфиденциальности</h2>
-    <p style="font-size:var(--fs-xs); color:#888; margin-bottom:16px;">В соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных»</p>
+    <p style="font-size:var(--fs-xs); color:#5f5b55; margin-bottom:16px;">В соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных»</p>
     <p><b>1. Общие положения</b><br>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта «Koloritbeton».</p>
     <p><b>2. Цели обработки данных</b><br>Обработка персональных данных (имя, номер телефона) осуществляется исключительно с целью обратной связи и оформления заказов.</p>
     <p><b>3. Контакты Оператора:</b><br>г. Гродно, Гожская ул., 2А<br>Телефон: +375 (29) 757-52-65<br>УНП: 591299505</p>
@@ -1177,6 +1288,10 @@
 
   const $ = (id) => document.getElementById(id);
   const pageLoadedAt = Date.now();
+  // Экранирование любых данных, попадающих в HTML (таблица, data.json, localStorage)
+  const escHtml = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Имя файла картинки: только basename из безопасных символов
+  const safeImg = (x) => String(x || "").replace(/^.*[\\/]/, "").replace(/[^A-Za-z0-9._-]/g, "");
   const SETTINGS = {
     phone: "+375297575265",
     telegram: "",
@@ -1203,7 +1318,7 @@
     payment: [],
     payment_be: []
   };
-  function mergeInto(t, src) { for (const k in src) { if (src[k] && typeof src[k] === "object" && !Array.isArray(src[k])) { t[k] = t[k] || {}; mergeInto(t[k], src[k]); } else t[k] = src[k]; } }
+  function mergeInto(t, src) { for (const k in src) { if (k === "__proto__" || k === "constructor" || k === "prototype") continue; if (src[k] && typeof src[k] === "object" && !Array.isArray(src[k])) { t[k] = t[k] || {}; mergeInto(t[k], src[k]); } else t[k] = src[k]; } }
   const parsePrice = (str) => parseFloat(String(str).replace(/[^\d.]/g, "")) || 0;
 
   /* ---------- аналитика (ID задаются в data.json -> settings) ---------- */
@@ -1334,7 +1449,7 @@
 
     const listContainer = document.getElementById("cartItemsList");
     if (cart.length === 0) {
-      listContainer.innerHTML = `<p style="color:#777; text-align:center; padding: 24px 0;">Корзина пуста</p>`;
+      listContainer.innerHTML = `<p style="color:#5f5b55; text-align:center; padding: 24px 0;">Корзина пуста</p>`;
       document.getElementById("cartTotalPrice").innerHTML = `0${BYN_SVG}`;
       return;
     }
@@ -1451,7 +1566,7 @@
     "ru": {
       "seo-text": "Koloritbeton — производитель тротуарной плитки, брусчатки, бордюров, проступей и фасадных панелей в Гродно. В <a href=\"#catalog\" style=\"color:var(--accent-text); text-decoration:underline;\">каталоге</a>: брусчатка (Кремль, Греция, Булыжная мостовая, Каменная роза, Домино, Старый Арбат), тротуарная плитка (Флорида дерево, Ялта, Фазенда, Паркет и другие), бордюры, водосток, проступи и фасадные панели «Ростовский камень». Доставляем по Гродно и области, стоимость можно рассчитать в <a href=\"#calculator\" style=\"color:var(--accent-text); text-decoration:underline;\">калькуляторе</a>.",
       "hero-subtitle": "ПРЕМИАЛЬНОЕ КАЧЕСТВО",
-      "hero-title": "Тротуарная плитка<br>собственного производства<br>в Гродно",
+      "hero-title": "Тротуарная плитка<br>собственного производства<br><span class=\"hl\">в Гродно</span>",
       "hero-lead": "Надёжное покрытие для вашего дома на долгие годы",
       "btn-catalog": "Посмотреть каталог <b>→</b>",
       "btn-consult": "Получить консультацию",
@@ -1491,7 +1606,7 @@
     "be": {
       "seo-text": "Koloritbeton — вытворца тратуарнай пліткі, брукаванкі, бардзюраў, прыступак і фасадных панэляў у Гродна. У <a href=\"#catalog\" style=\"color:var(--accent-text); text-decoration:underline;\">каталогу</a>: брукаванка (Крэмль, Грэцыя, Булыжны брук, Каменная ружа, Даміно, Стары Арбат), тратуарная пліта (Флорыда дрэва, Ялта, Фазенда, Паркет і іншыя), бардзюры, водасцёк, прыступкі і фасадныя панэлі «Растоўскі камень». Дастаўляем па Гродна і вобласці, кошт можна разлічыць у <a href=\"#calculator\" style=\"color:var(--accent-text); text-decoration:underline;\">калькулятары</a>.",
       "hero-subtitle": "ПРЭМІЯЛЬНАЯ ЯКАСЦЬ",
-      "hero-title": "Тратуарная плітка<br>уласнай вытворчасці<br>ў Гродне",
+      "hero-title": "Тратуарная плітка<br>уласнай вытворчасці<br><span class=\"hl\">ў Гродне</span>",
       "hero-lead": "Надзейнае пакрыццё для вашага дома на доўгія гады",
       "btn-catalog": "Паглядзець каталог <b>→</b>",
       "btn-consult": "Атрымаць кансультацыю",
@@ -1657,17 +1772,17 @@
   function fillCalc() {
     const sel = $("calcProduct"); const prev = sel.value;
     const CC = calcCats();
-    sel.innerHTML = Object.keys(CC).map(c => `<optgroup label="${CC[c]}">${data[c].map((it, i) => `<option value="${c}:${i}">${it.name}</option>`).join("")}</optgroup>`).join("");
+    sel.innerHTML = Object.keys(CC).map(c => `<optgroup label="${escHtml(CC[c])}">${data[c].map((it, i) => `<option value="${c}:${i}">${escHtml(it.name)}</option>`).join("")}</optgroup>`).join("");
     if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
     const z = $("calcZone"); const pz = z.selectedIndex;
-    z.innerHTML = SETTINGS.delivery.zones.map((d, i) => `<option value="${i}">${(currentLang === "be" && d.name_be) ? d.name_be : d.name}</option>`).join("");
+    z.innerHTML = SETTINGS.delivery.zones.map((d, i) => `<option value="${i}">${escHtml((currentLang === "be" && d.name_be) ? d.name_be : d.name)}</option>`).join("");
     if (pz > 0 && pz < z.options.length) z.selectedIndex = pz;
     fillCalcTypes();
   }
   function fillCalcTypes() {
     const [c, i] = $("calcProduct").value.split(":"); const it = data[c][+i];
     const ts = $("calcType"); const prev = ts.selectedIndex;
-    ts.innerHTML = it.prices.map((p, k) => `<option value="${k}">${p[0]}</option>`).join("");
+    ts.innerHTML = it.prices.map((p, k) => `<option value="${k}">${escHtml(p[0])}</option>`).join("");
     if (prev > 0 && prev < it.prices.length) ts.selectedIndex = prev;
     recalculate();
   }
@@ -1756,9 +1871,9 @@
     const L = (o, k) => (currentLang === "be" && o[k + "_be"]) ? o[k + "_be"] : o[k];
     const pay = (currentLang === "be" && SETTINGS.payment_be && SETTINGS.payment_be.length) ? SETTINGS.payment_be : SETTINGS.payment;
     const priceTxt = (p) => p === 0 ? "бесплатно" : (typeof p === "number" ? money(p + " BYN") : "по запросу");
-    const cards = d.zones.map(z => `<div class="dcard"><h3>${L(z, "name")}</h3><div class="dprice">${priceTxt(z.price)}</div></div>`);
-    cards.push(`<div class="dcard"><h3>Погрузка / разгрузка</h3><div class="dprice">${money(d.unloading)}</div></div>`);
-    cards.push(`<div class="dcard"><h3>Способы оплаты</h3><p>${pay.length ? pay.join(", ") : "Уточняйте у менеджера по телефону."}</p></div>`);
+    const cards = d.zones.map(z => `<div class="dcard"><h3>${escHtml(L(z, "name"))}</h3><div class="dprice">${priceTxt(z.price)}</div></div>`);
+    cards.push(`<div class="dcard"><h3>Погрузка / разгрузка</h3><div class="dprice">${money(escHtml(d.unloading))}</div></div>`);
+    cards.push(`<div class="dcard"><h3>Способы оплаты</h3><p>${pay.length ? pay.map(escHtml).join(", ") : "Уточняйте у менеджера по телефону."}</p></div>`);
     $("deliveryGrid").innerHTML = cards.join("");
     $("deliveryNote").textContent = L(d, "note") || "";
   }
@@ -1821,7 +1936,7 @@
     Object.keys(data).forEach(cat => data[cat].forEach(it => {
       const prices = it.prices.map(p => parsePrice(p[1])).filter(Boolean);
       items.push({ "@type": "ListItem", position: pos++, item: {
-        "@type": "Product", name: it.name, description: it.desc || it.specs, image: SETTINGS.siteUrl + "img/" + it.img,
+        "@type": "Product", name: it.name, description: it.desc || it.specs, image: SETTINGS.siteUrl + "img/" + safeImg(it.img),
         brand: { "@type": "Brand", name: "Koloritbeton" },
         offers: { "@type": "Offer", priceCurrency: "BYN", price: Math.min(...prices), url: SETTINGS.siteUrl + itemHash(it.name) } } });
     }));
@@ -1852,7 +1967,7 @@
     const note = $("paletteNote");
     if (!chosenColor) { note.hidden = true; return; }
     note.hidden = false;
-    note.innerHTML = `Выбран цвет: <b>${chosenColor.name}</b> (исполнение «${chosenColor.type}»). Цвет на фото в каталоге условный — подберём точный оттенок при заказе.<a href="#catalog">Смотреть в каталоге</a><button type="button" id="paletteReset">Сбросить</button>`;
+    note.innerHTML = `Выбран цвет: <b>${escHtml(chosenColor.name)}</b> (исполнение «${escHtml(chosenColor.type)}»). Цвет на фото в каталоге условный — подберём точный оттенок при заказе.<a href="#catalog">Смотреть в каталоге</a><button type="button" id="paletteReset">Сбросить</button>`;
     $("paletteReset").onclick = () => { chosenColor = null; applyColor(); };
   }
   document.querySelectorAll(".color-card").forEach((card, i) => {
@@ -1973,8 +2088,8 @@
     Object.keys(data).forEach(k => { if (!CATS[k]) CATS[k] = { label: k, unit: "шт." }; if (!UNIT[k]) UNIT[k] = CATS[k].unit; if (!catOrder.includes(k)) catOrder.push(k); });
     const keys = catOrder.filter(k => data[k] && data[k].length);
     const want = catState.tab || window.PRESET_CAT, cur = keys.includes(want) ? want : keys[0]; catState.tab = cur;
-    document.querySelector(".tabs").innerHTML = keys.map(k => `<button class="tab-btn${k === cur ? " active" : ""}" data-tab="${k}" role="tab">${CATS[k].label}</button>`).join("");
-    $("tabContents").innerHTML = keys.map(k => `<div id="tab-${k}" class="tab-content${k === cur ? " active" : ""}"><div class="product-grid" id="grid-${k}"></div></div>`).join("");
+    document.querySelector(".tabs").innerHTML = keys.map(k => `<button class="tab-btn${k === cur ? " active" : ""}" data-tab="${escHtml(k)}" role="tab">${escHtml(CATS[k].label)}</button>`).join("");
+    $("tabContents").innerHTML = keys.map(k => `<div id="tab-${escHtml(k)}" class="tab-content${k === cur ? " active" : ""}"><div class="product-grid" id="grid-${escHtml(k)}"></div></div>`).join("");
     return keys;
   }
 
@@ -2010,22 +2125,28 @@
 
   function cardHTML(e, pos) {
     const { key, item, index } = e;
-    const colorOptions = item.prices.map(p => `<option value="${p[0]}">${p[0]}</option>`).join("");
-    const badge = item.badge ? `<div style="position:absolute; top:12px; left:12px; background:var(--accent-strong); color:#fff; padding:4px 12px; border-radius:var(--r-sm); font-size:var(--fs-xs); font-weight:700; z-index:10; text-transform:uppercase;">${item.badge}</div>` : '';
+    const esc = escHtml;
+    const imgName = safeImg(item.img);
+    const slug = imgName.replace(/\.[a-z0-9]+$/i, "");
+    const colorOptions = item.prices.map(p => `<option value="${esc(p[0])}">${esc(p[0])}</option>`).join("");
+    const badge = item.badge ? `<div class="card-badge">${esc(item.badge)}</div>` : '';
+    const pageLink = slug && ["bruschatka", "plitka", "bordyury", "prostupi", "paneli", "plity"].includes(key)
+      ? `<a class="card-more" href="${esc(key)}/${esc(slug)}/" onclick="event.stopPropagation()" style="display:block; text-align:center; margin-top:10px; font-size:var(--fs-sm); color:var(--accent-text); text-decoration:underline;">Подробнее о товаре</a>` : "";
     return `
-        <article class="card" style="--i:${pos}" onclick="openProductDetail('${key}', ${index}, event)">
+        <article class="card" style="--i:${pos}" onclick="openProductDetail('${esc(key)}', ${index}, event)">
           ${badge}
-          <img class="card-img" src="img/${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img class="card-img" src="img/${esc(imgName)}" alt="${esc(item.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <div class="card-body">
-            <h3>${item.name}</h3>
-            <div class="card-specs">${item.specs}</div>
-            <div class="card-prices">${item.prices.map(p => `<div class="price-row"><span>${p[0]}</span> <b>${money(p[1])}</b></div>`).join("")}</div>
+            <h3>${esc(item.name)}</h3>
+            <div class="card-specs">${esc(item.specs)}</div>
+            <div class="card-prices">${item.prices.map(p => `<div class="price-row"><span>${esc(p[0])}</span> <b>${money(esc(p[1]))}</b></div>`).join("")}</div>
             <div class="card-controls" onclick="event.stopPropagation()">
-              <select class="color-select" id="color-${key}-${index}" aria-label="Цвет">${colorOptions}</select>
-              <input type="number" class="qty-input" id="qty-${key}-${index}" value="1" min="${UNIT[key] === "м²" ? "0.5" : "1"}" step="${UNIT[key] === "м²" ? "0.5" : "1"}" style="width: 55px; text-align:center;" aria-label="Количество, ${UNIT[key]}" title="Количество, ${UNIT[key]}">
-              <span style="align-self:center; font-size:var(--fs-sm); color:#666;">${UNIT[key]}</span>
+              <select class="color-select" id="color-${esc(key)}-${index}" aria-label="Цвет">${colorOptions}</select>
+              <input type="number" class="qty-input" id="qty-${esc(key)}-${index}" value="1" min="${UNIT[key] === "м²" ? "0.5" : "1"}" step="${UNIT[key] === "м²" ? "0.5" : "1"}" style="width: 55px; text-align:center;" aria-label="Количество, ${esc(UNIT[key])}" title="Количество, ${esc(UNIT[key])}">
+              <span style="align-self:center; font-size:var(--fs-sm); color:#666;">${esc(UNIT[key])}</span>
             </div>
-            <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="event.stopPropagation(); handleAddToCart('${key}', ${index}, this)">В корзину</button>
+            <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="event.stopPropagation(); handleAddToCart('${esc(key)}', ${index}, this)">В корзину</button>
+            ${pageLink}
           </div>
         </article>`;
   }
@@ -2050,7 +2171,7 @@
   function buildFilterChips() {
     const th = new Set(), tg = new Set();
     Object.values(data).forEach(l => l.forEach(it => { const t = thicknessMm(it); if (t) th.add(t); (it.tags || []).forEach(x => tg.add(x)); }));
-    const mk = (box, vals, attr, cur, fmt) => { box.hidden = vals.length === 0; box.innerHTML = vals.map(v => `<button type="button" class="chip" ${attr}="${v}" aria-pressed="${String(cur) === String(v)}">${fmt(v)}</button>`).join(""); };
+    const mk = (box, vals, attr, cur, fmt) => { box.hidden = vals.length === 0; box.innerHTML = vals.map(v => `<button type="button" class="chip" ${attr}="${escHtml(v)}" aria-pressed="${String(cur) === String(v)}">${escHtml(fmt(v))}</button>`).join(""); };
     mk($("thickChips"), [...th].sort((a, b) => a - b), "data-th", catState.thick, v => `${v} мм`);
     mk($("tagChips"), [...tg], "data-tag", catState.tag, v => v);
   }
@@ -2095,25 +2216,27 @@
   function openProductDetail(category, index, e) {
     if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
     const item = data[category][index];
-    const colorOptions = item.prices.map(p => `<option value="${p[0]}" data-price="${p[1]}">${p[0]}</option>`).join("");
-    const pricesHtml = item.prices.map(p => `<div class="price-row" style="margin-bottom:8px;"><span>${p[0]}</span> <b>${money(p[1])}</b></div>`).join("");
+    const esc = escHtml;
+    const imgName = safeImg(item.img);
+    const colorOptions = item.prices.map(p => `<option value="${esc(p[0])}" data-price="${esc(p[1])}">${esc(p[0])}</option>`).join("");
+    const pricesHtml = item.prices.map(p => `<div class="price-row" style="margin-bottom:8px;"><span>${esc(p[0])}</span> <b>${money(esc(p[1]))}</b></div>`).join("");
     
     document.getElementById("productModalBody").innerHTML = `
       <div style="display:flex; flex-direction:column; gap:16px;">
-        <div style="width:100%; aspect-ratio:16/9; background:#e0dad0 center/cover no-repeat; border-radius:var(--r-md); background-image:url('img/${item.img}')"></div>
-        <h2>${item.name}</h2>
-        <p><b>Размеры / Характеристики:</b> ${item.specs}</p>
-        <p>${item.desc || 'Высококачественное бетонное изделие собственного производства.'}</p>
+        <div style="width:100%; aspect-ratio:16/9; background:#e0dad0 center/cover no-repeat; border-radius:var(--r-md); background-image:url('img/${esc(imgName)}')"></div>
+        <h2>${esc(item.name)}</h2>
+        <p><b>Размеры / Характеристики:</b> ${esc(item.specs)}</p>
+        <p>${esc(item.desc || 'Высококачественное бетонное изделие собственного производства.')}</p>
         <div style="background:#f8f6f2; padding:16px; border-radius:var(--r-sm);">
           <b style="display:block; margin-bottom:8px; color:var(--text-dark);">Цены по исполнению:</b>
           ${pricesHtml}
         </div>
         <div style="display:flex; gap:12px; margin-top:12px;">
           <select id="modalColor" style="flex:1; padding:12px; border:1px solid #ddd; border-radius:var(--r-sm); font-family:inherit; font-size:var(--fs-base);">${colorOptions}</select>
-          <input type="number" id="modalQty" value="1" min="${UNIT[category] === "м²" ? "0.5" : "1"}" step="${UNIT[category] === "м²" ? "0.5" : "1"}" aria-label="Количество, ${UNIT[category]}" title="Количество, ${UNIT[category]}" style="width:70px; padding:12px; text-align:center; border:1px solid #ddd; border-radius:var(--r-sm); font-family:inherit; font-size:var(--fs-base);">
-          <span style="align-self:center; color:#666;">${UNIT[category]}</span>
+          <input type="number" id="modalQty" value="1" min="${UNIT[category] === "м²" ? "0.5" : "1"}" step="${UNIT[category] === "м²" ? "0.5" : "1"}" aria-label="Количество, ${esc(UNIT[category])}" title="Количество, ${esc(UNIT[category])}" style="width:70px; padding:12px; text-align:center; border:1px solid #ddd; border-radius:var(--r-sm); font-family:inherit; font-size:var(--fs-base);">
+          <span style="align-self:center; color:#666;">${esc(UNIT[category])}</span>
         </div>
-        <button class="btn btn-primary" style="width:100%; margin-top:4px;" onclick="addModalItemToCart('${item.name}', '${category}')">В корзину</button>
+        <button class="btn btn-primary" style="width:100%; margin-top:4px;" onclick="addModalItemToCart('${esc(category)}', ${index})">В корзину</button>
         <button type="button" class="link-btn" style="align-self:center;" onclick="copyProductLink()">Скопировать ссылку</button>
       </div>
     `;
@@ -2121,14 +2244,16 @@
     history.replaceState(null, "", location.pathname + location.search + itemHash(item.name));
   }
 
-  function addModalItemToCart(name, category) {
+  function addModalItemToCart(category, index) {
+    const item = data[category] && data[category][index];
+    if (!item) return;
     const colorSelect = document.getElementById("modalColor");
     const color = colorSelect.value;
     const selectedOption = colorSelect.options[colorSelect.selectedIndex];
     const priceStr = selectedOption.getAttribute("data-price") || "25 BYN";
     const qty = document.getElementById("modalQty").value;
 
-    addToCart(name, color, priceStr, qty, UNIT[category]);
+    addToCart(item.name, color, priceStr, qty, UNIT[category]);
     document.getElementById("productModal").classList.remove("show");
   }
 

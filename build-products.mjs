@@ -1,0 +1,358 @@
+#!/usr/bin/env node
+/**
+ * build-products.mjs — генерирует товарные страницы из той же Google-таблицы,
+ * что кормит каталог на главной.
+ *
+ *   node build-products.mjs                 # берёт sheetUrl из data.json
+ *   node build-products.mjs ./sheet.csv     # или локальный CSV
+ *   node build-products.mjs --out pages     # куда сложить (по умолчанию products)
+ *
+ * Результат: products/<категория>/<slug>/index.html + sitemap-products.xml
+ * Страницы статические: поисковик видит весь текст сразу, без JS.
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const ARGS = process.argv.slice(2);
+const OUT = (() => { const i = ARGS.indexOf("--out"); return i >= 0 ? ARGS[i + 1] : "products"; })();
+const SRC = ARGS.find(a => !a.startsWith("--") && a !== OUT);
+
+/* ---------- категории: ключ = колонка «Раздел» в таблице ---------- */
+const CAT = {
+  "брусчатка":          { slug: "bruschatka", label: "Брусчатка",           unit: "м²",  unitGen: "брусчатки" },
+  "тротуарная плитка":  { slug: "plitka",     label: "Тротуарная плитка",   unit: "м²",  unitGen: "тротуарной плитки" },
+  "бордюры и водосток": { slug: "bordyury",   label: "Бордюры и водосток",  unit: "шт.", unitGen: "бордюров" },
+  "бордюры":            { slug: "bordyury",   label: "Бордюры и водосток",  unit: "шт.", unitGen: "бордюров" },
+  "проступи":           { slug: "prostupi",   label: "Проступи",            unit: "шт.", unitGen: "проступей" },
+  "фасадные панели":    { slug: "paneli",     label: "Фасадные панели",     unit: "м²",  unitGen: "фасадных панелей" },
+  "плиты мощения":      { slug: "plity",      label: "Плиты мощения",       unit: "м²",  unitGen: "плит мощения" }
+};
+const catOf = (label) => CAT[label] || CAT[Object.keys(CAT).find(k => label.startsWith(k))];
+
+const DELIVERY = [
+  ["Самовывоз", "ул. Гожская, 2А", "бесплатно"],
+  ["Гродно", "доставка манипулятором", "по объёму"],
+  ["Гродненская область", "по расстоянию", "по объёму"]
+];
+
+/* ---------- CSV ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  text = text.replace(/^\uFEFF/, "");
+  const first = text.split("\n")[0];
+  const delim = (first.includes(";") && !first.includes(",")) ? ";" : ",";
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+async function getCSV() {
+  if (SRC && existsSync(SRC)) return readFileSync(SRC, "utf8");
+  const data = JSON.parse(readFileSync("data.json", "utf8"));
+  const url = data?.settings?.sheetUrl;
+  if (!url) throw new Error("Нет sheetUrl в data.json и не указан локальный CSV");
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("Таблица недоступна: HTTP " + r.status);
+  return r.text();
+}
+
+const rows = parseCSV(await getCSV());
+const head = rows.shift().map(h => h.trim().toLowerCase());
+const col = (name) => head.indexOf(name);
+const iCat = col("раздел"), iName = col("название"), iSpecs = col("размеры"),
+      iDesc = col("описание"), iBadge = col("бейдж"), iPhoto = col("фото"), iShow = col("показывать");
+
+const items = [];
+for (const r of rows) {
+  const name = (r[iName] || "").trim();
+  if (!name) continue;
+  if (iShow >= 0 && (r[iShow] || "").toLowerCase().trim() === "нет") continue;
+  const cat = catOf((r[iCat] || "").trim().toLowerCase());
+  if (!cat) continue;
+  const prices = [];
+  for (let k = 1; k <= 4; k++) {
+    const v = (r[col(`вариант ${k}`)] || "").trim();
+    const p = parseFloat(String(r[col(`цена ${k}`)] || "").replace(",", "."));
+    if (v && p > 0) prices.push({ variant: v, price: p });
+  }
+  if (!prices.length) continue;
+  const photo = (r[iPhoto] || "").trim();
+  items.push({
+    cat, name, specs: (r[iSpecs] || "").trim(), desc: (r[iDesc] || "").trim(),
+    badge: (r[iBadge] || "").trim(), prices,
+    slug: photo.replace(/\.[a-z]+$/i, "") || name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    img: photo || "logo.png"
+  });
+}
+
+/* ---------- helpers ---------- */
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => n.toLocaleString("ru-RU").replace(/\u00A0/g, " ");
+let SITE = (process.env.SITE_URL || "").replace(/\/+$/, "");
+if (!SITE) {
+  try { SITE = String(JSON.parse(readFileSync("data.json", "utf8"))?.settings?.siteUrl || "").replace(/\/+$/, ""); } catch {}
+}
+SITE = SITE || "https://koloritbeton.qzz.io";
+const byn = '<svg class="byn" viewBox="0 0 336 412" aria-hidden="true"><use href="#i-byn"/></svg>';
+
+function page(it, siblings) {
+  const url = `${SITE}/${it.cat.slug}/${it.slug}/`;
+  const min = Math.min(...it.prices.map(p => p.price));
+  const max = Math.max(...it.prices.map(p => p.price));
+  const title = `${it.cat.label}: «${it.name}» — купить в Гродно | Koloritbeton`;
+  const desc = `«${it.name}»${it.specs ? ", " + it.specs : ""}. Цена от ${money(min)} BYN за ${it.cat.unit}. Собственное производство в Гродно, доставка по области, расчёт количества и скидки за объём.`;
+  const offers = it.prices.map(p => ({
+    "@type": "Offer",
+    name: p.variant,
+    price: p.price.toFixed(2),
+    priceCurrency: "BYN",
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    url
+  }));
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": url + "#product",
+        name: it.name,
+        description: it.desc || `${it.cat.label} «${it.name}» собственного производства, ${it.specs}.`,
+        image: [`${SITE}/img/${it.img}`],
+        url,
+        brand: { "@type": "Brand", name: "Koloritbeton" },
+        manufacturer: { "@id": SITE + "/#org" },
+        material: "бетон",
+        additionalProperty: [
+          it.specs && { "@type": "PropertyValue", name: "Размеры", value: it.specs },
+          { "@type": "PropertyValue", name: "Единица продажи", value: it.cat.unit }
+        ].filter(Boolean),
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "BYN",
+          lowPrice: min.toFixed(2),
+          highPrice: max.toFixed(2),
+          offerCount: offers.length,
+          availability: "https://schema.org/InStock",
+          offers
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Главная", item: SITE + "/" },
+          { "@type": "ListItem", position: 2, name: it.cat.label, item: `${SITE}/#catalog` },
+          { "@type": "ListItem", position: 3, name: it.name, item: url }
+        ]
+      }
+    ]
+  };
+
+  const related = siblings.filter(x => x.slug !== it.slug).slice(0, 3);
+
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171615">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc.slice(0, 300))}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Koloritbeton">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc.slice(0, 200))}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/img/${esc(it.img)}">
+<meta property="product:price:amount" content="${min.toFixed(2)}">
+<meta property="product:price:currency" content="BYN">
+<link rel="icon" href="../../img/logo-128.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/product.css">
+<script type="application/ld+json">${JSON.stringify(ld, null, 1)}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-byn" viewBox="0 0 336 412"><g fill="none" stroke="currentColor" stroke-width="46"><path d="M82 0V412M60 23H290M0 292H210M82 193H215A98 98 0 0 1 215 389H82"/></g></symbol></svg>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../">
+      <img src="../../img/logo-128.png" alt="Koloritbeton" width="40" height="40" onerror="this.style.display='none'">
+      <span><b>KOLORITBETON</b><small>ПРОИЗВОДСТВО БЕТОННЫХ ИЗДЕЛИЙ</small></span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="../../#catalog">Каталог</a>
+      <a href="../../#services">Услуги</a>
+      <a href="../../#contacts">Контакты</a>
+    </nav>
+    <a class="hdr-tel" href="tel:+375297575265">+375 (29) 757-52-65</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap crumbs" aria-label="Хлебные крошки">
+    <a href="../../">Главная</a><span>/</span><a href="../../#catalog">${esc(it.cat.label)}</a><span>/</span><b>${esc(it.name)}</b>
+  </div>
+
+  <section class="wrap hero-grid">
+    <div class="shot">
+      <img src="../../img/${esc(it.img)}" alt="${esc(it.name)} — ${esc(it.cat.label.toLowerCase())}, ${esc(it.specs)}" width="800" height="600">
+      ${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ""}
+    </div>
+    <div class="buy">
+      <h1>${esc(it.cat.label)} «${esc(it.name)}» в Гродно</h1>
+      <p class="specs">${esc(it.specs)}</p>
+      <p class="lead">${esc((it.desc || "").split(". ")[0])}.</p>
+      <div class="price-line"><span>от</span><strong>${money(min)}</strong>${byn}<em>за ${esc(it.cat.unit)}</em></div>
+      <div class="variants">
+        ${it.prices.map(p => `<label class="chip"><input type="radio" name="variant" value="${p.price}" ${p.price === min ? "checked" : ""} data-name="${esc(p.variant)}"><span>${esc(p.variant)}</span><b>${money(p.price)}</b></label>`).join("")}
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="../../#item=${encodeURIComponent(it.name)}">Добавить в корзину</a>
+        <a class="btn ghost" href="tel:+375297575265">Позвонить</a>
+      </div>
+      <p class="note">Цвет на фото условный — точный оттенок подберём по образцам. Цена за ${esc(it.cat.unit)}, без доставки.</p>
+    </div>
+  </section>
+
+  <section class="wrap bands">
+    <div class="band"><b>Собственное производство</b><span>Гродно, ул. Гожская, 2А</span></div>
+    <div class="band"><b>Доставка по области</b><span>манипулятором, по объёму</span></div>
+    <div class="band"><b>Скидки за объём</b><span>от 50 ${esc(it.cat.unit)}</span></div>
+  </section>
+
+  <section class="wrap calc">
+    <h2>Сколько нужно</h2>
+    <div class="calc-grid">
+      <div class="fields">
+        <label>Ширина, м <input type="number" id="w" value="5" min="0.5" step="0.5"></label>
+        <label>Длина, м <input type="number" id="l" value="10" min="0.5" step="0.5"></label>
+        <label>Запас
+          <select id="m">
+            <option value="1.05">5% — простая форма</option>
+            <option value="1.10" selected>10% — стандарт</option>
+            <option value="1.15">15% — сложная геометрия</option>
+          </select>
+        </label>
+      </div>
+      <div class="result">
+        <div><span>Площадь</span><b id="area">50 м²</b></div>
+        <div><span>С запасом</span><b id="qty">55 м²</b></div>
+        <div class="total"><span>Ориентировочно</span><b id="sum">1 485 ${byn}</b></div>
+        <a class="btn primary" href="tel:+375297575265">Уточнить у менеджера</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap text">
+    <h2>Описание</h2>
+    <p>${esc(it.desc)}</p>
+    <h2>Характеристики</h2>
+    <table class="spec-table">
+      <tr><th>Размеры</th><td>${esc(it.specs)}</td></tr>
+      <tr><th>Материал</th><td>Бетон, вибропрессование</td></tr>
+      <tr><th>Единица продажи</th><td>${esc(it.cat.unit)}</td></tr>
+      <tr><th>Исполнения</th><td>${it.prices.map(p => esc(p.variant)).join(", ")}</td></tr>
+    </table>
+    <h2>Доставка и самовывоз</h2>
+    <table class="spec-table">
+      ${DELIVERY.map(([z, how, price]) => `<tr><th>${z}</th><td>${how} — ${price}</td></tr>`).join("")}
+    </table>
+    <p class="note">Разгрузка — 30 BYN. Точную стоимость доставки менеджер считает по объёму и адресу.</p>
+  </section>
+
+  <section class="wrap related">
+    <h2>Ещё ${esc(it.cat.label.toLowerCase())}</h2>
+    <div class="cards">
+      ${related.map(r => `<a class="card" href="../${r.slug}/">
+        <img src="../../img/${esc(r.img)}" alt="${esc(r.name)}" width="800" height="600" loading="lazy">
+        <div><b>${esc(r.name)}</b><span>${esc(r.specs)}</span><em>от ${money(Math.min(...r.prices.map(p => p.price)))} BYN</em></div>
+      </a>`).join("")}
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <p>© 2022–${new Date().getFullYear()} Koloritbeton · УНП 591299505 · г. Гродно, Гожская ул., 2А</p>
+    <p><a href="tel:+375297575265">+375 (29) 757-52-65</a> · <a href="../../#contacts">Контакты</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prices = ${JSON.stringify(it.prices)};
+  var unit = ${JSON.stringify(it.cat.unit)};
+  var w = document.getElementById('w'), l = document.getElementById('l'), m = document.getElementById('m');
+  var areaEl = document.getElementById('area'), qtyEl = document.getElementById('qty'), sumEl = document.getElementById('sum');
+  var bynHtml = document.querySelector('#sum svg').outerHTML;
+  function chosen(){
+    var r = document.querySelector('input[name=variant]:checked');
+    return r ? parseFloat(r.value) : prices[0].price;
+  }
+  function fmt(n){ return n.toLocaleString('ru-RU').replace(/\\u00A0/g,' '); }
+  function num(n){ return n.toLocaleString('ru-RU',{maximumFractionDigits:1}); }
+  function calc(){
+    var a = (parseFloat(w.value)||0) * (parseFloat(l.value)||0);
+    var q = a * (parseFloat(m.value)||1.1);
+    areaEl.textContent = num(a) + ' ' + unit;
+    qtyEl.textContent = num(q) + ' ' + unit;
+    sumEl.innerHTML = fmt(Math.round(q * chosen())) + ' ' + bynHtml;
+  }
+  [w,l,m].forEach(function(el){ el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  document.querySelectorAll('input[name=variant]').forEach(function(r){ r.addEventListener('change', function(){
+    document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.contains(r) && r.checked); });
+    calc();
+  });});
+  document.querySelector('.chip').classList.add('on');
+  calc();
+})();
+</script>
+</body>
+</html>`;
+}
+
+/* ---------- запись ---------- */
+let n = 0;
+const urls = [];
+for (const it of items) {
+  const dir = join(OUT, it.cat.slug, it.slug);
+  mkdirSync(dir, { recursive: true });
+  const siblings = items.filter(x => x.cat.slug === it.cat.slug);
+  writeFileSync(join(dir, "index.html"), page(it, siblings), "utf8");
+  urls.push(`${SITE}/${it.cat.slug}/${it.slug}/`);
+  n++;
+}
+
+const hub = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Товарные страницы — предпросмотр</title>
+<link rel="stylesheet" href="../assets/product.css"></head><body>
+<header class="hdr"><div class="wrap hdr-in"><a class="brand" href="../index.html"><img src="../img/logo-128.png" alt="" width="40" height="40"><span><b>KOLORITBETON</b><small>ПРЕДПРОСМОТР</small></span></a></div></header>
+<main class="wrap text" style="margin-top:36px">
+<h1>Товарные страницы: ${n} шт.</h1>
+<p>Служебная страница предпросмотра, в поиске не индексируется. Боевой адрес — <code>/&lt;категория&gt;/&lt;slug&gt;/</code>.</p>
+${[...new Set(items.map(i => i.cat))].map(c => `<h2>${esc(c.label)} <small style="color:#6b6760;font-weight:400">/${c.slug}/</small></h2><ul>${items.filter(i => i.cat === c).map(i => `<li><a href="./${c.slug}/${i.slug}/">${esc(i.name)}</a> — ${esc(i.specs)} — от ${money(Math.min(...i.prices.map(p => p.price)))} BYN</li>`).join("")}</ul>`).join("")}
+</main></body></html>`;
+mkdirSync(OUT, { recursive: true });
+writeFileSync(join(OUT, "preview.html"), hub, "utf8");
+
+writeFileSync(join(OUT, "sitemap-products.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  urls.map(u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`).join("\n") +
+  `\n</urlset>\n`, "utf8");
+
+console.log(`готово: ${n} страниц в ${OUT}/, sitemap-products.xml на ${urls.length} URL`);

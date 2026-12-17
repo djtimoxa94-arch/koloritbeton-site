@@ -1,0 +1,9 @@
+# Заголовки безопасности для Cloudflare Pages / Netlify.
+# На GitHub Pages этот файл не действует (там заголовки не настраиваются).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://www.googletagmanager.com https://www.google-analytics.com https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://mc.yandex.ru https://www.google-analytics.com https://placehold.co; connect-src 'self' https://koloritbeton-form.djtimoxa94.workers.dev https://docs.google.com https://mc.yandex.ru https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://yandex.by https://yandex.ru https://mc.yandex.ru; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://koloritbeton-form.djtimoxa94.workers.dev; object-src 'none'; upgrade-insecure-requests
