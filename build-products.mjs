@@ -348,7 +348,7 @@ const hub = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 ${[...new Set(items.map(i => i.cat))].map(c => `<h2>${esc(c.label)} <small style="color:#6b6760;font-weight:400">/${c.slug}/</small></h2><ul>${items.filter(i => i.cat === c).map(i => `<li><a href="./${c.slug}/${i.slug}/">${esc(i.name)}</a> — ${esc(i.specs)} — от ${money(Math.min(...i.prices.map(p => p.price)))} BYN</li>`).join("")}</ul>`).join("")}
 </main></body></html>`;
 mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, "preview.html"), hub, "utf8");
+if (process.env.WRITE_PREVIEW === "1") writeFileSync(join(OUT, "preview.html"), hub, "utf8");
 
 writeFileSync(join(OUT, "sitemap-products.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
