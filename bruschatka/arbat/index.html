@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171615">
+<meta name="theme-color" content="#141413">
 <title>Брусчатка: «Старый Арбат» — купить в Гродно | Koloritbeton</title>
 <meta name="description" content="«Старый Арбат», 135×195 / 135×150 мм · 40 мм. Цена от 25 BYN за м². Собственное производство в Гродно, доставка по области, расчёт количества и скидки за объём.">
 <link rel="canonical" href="https://djtimoxa94-arch.github.io/koloritbeton-site/bruschatka/arbat/">
@@ -16,9 +16,8 @@
 <meta property="product:price:amount" content="25.00">
 <meta property="product:price:currency" content="BYN">
 <link rel="icon" href="../../img/logo-128.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="../../assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/font.css">
 <link rel="stylesheet" href="../../assets/product.css">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -147,16 +146,18 @@
     <div class="buy">
       <h1>Брусчатка «Старый Арбат» в Гродно</h1>
       <p class="specs">135×195 / 135×150 мм · 40 мм</p>
-      <p class="lead">Комплект из нескольких элементов разного размера для создания неповторимого стиля..</p>
-      <div class="price-line"><span>от</span><strong>25</strong><svg class="byn" viewBox="0 0 336 412" aria-hidden="true"><use href="#i-byn"/></svg><em>за м²</em></div>
+      <p class="lead">Комплект из нескольких элементов разного размера для создания неповторимого стиля.</p>
+      <div class="price-line"><span>Цена</span><strong id="priceNow">25</strong><svg class="byn" viewBox="0 0 336 412" aria-hidden="true"><use href="#i-byn"/></svg><em>за м²</em></div>
+      <p class="variant-label">Исполнение</p>
       <div class="variants">
-        <label class="chip"><input type="radio" name="variant" value="25" checked data-name="Серый"><span>Серый</span><b>25</b></label><label class="chip"><input type="radio" name="variant" value="31"  data-name="Цветной"><span>Цветной</span><b>31</b></label><label class="chip"><input type="radio" name="variant" value="32"  data-name="Мрамор"><span>Мрамор</span><b>32</b></label>
+        <label class="chip"><input type="radio" name="variant" value="0" checked data-name="Серый"><span>Серый</span><b>25</b></label><label class="chip"><input type="radio" name="variant" value="1"  data-name="Цветной"><span>Цветной</span><b>31</b></label><label class="chip"><input type="radio" name="variant" value="2"  data-name="Мрамор"><span>Мрамор</span><b>32</b></label>
       </div>
       <div class="cta">
-        <a class="btn primary" href="../../#item=%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%90%D1%80%D0%B1%D0%B0%D1%82">Добавить в корзину</a>
+        <a class="btn primary" href="#order">Оставить заявку</a>
         <a class="btn ghost" href="tel:+375297575265">Позвонить</a>
+        <a class="btn ghost" href="../../#item=%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%90%D1%80%D0%B1%D0%B0%D1%82">В корзину</a>
       </div>
-      <p class="note">Цвет на фото условный — точный оттенок подберём по образцам. Цена за м², без доставки.</p>
+      <p class="note">Цена за м², без доставки. Цвет на фото условный — точный оттенок подберём по образцам. Доставка по Гродно и области.</p>
     </div>
   </section>
 
@@ -166,13 +167,13 @@
     <div class="band"><b>Скидки за объём</b><span>от 50 м²</span></div>
   </section>
 
-  <section class="wrap calc">
+  <section class="wrap calc" id="calculator">
     <h2>Сколько нужно</h2>
     <div class="calc-grid">
       <div class="fields">
         <label>Ширина, м <input type="number" id="w" value="5" min="0.5" step="0.5"></label>
         <label>Длина, м <input type="number" id="l" value="10" min="0.5" step="0.5"></label>
-        <label>Запас
+        <label>Запас на подрезку
           <select id="m">
             <option value="1.05">5% — простая форма</option>
             <option value="1.10" selected>10% — стандарт</option>
@@ -183,10 +184,43 @@
       <div class="result">
         <div><span>Площадь</span><b id="area">50 м²</b></div>
         <div><span>С запасом</span><b id="qty">55 м²</b></div>
-        <div class="total"><span>Ориентировочно</span><b id="sum">1 485 <svg class="byn" viewBox="0 0 336 412" aria-hidden="true"><use href="#i-byn"/></svg></b></div>
-        <a class="btn primary" href="tel:+375297575265">Уточнить у менеджера</a>
+        <div class="total"><span>Ориентировочно</span><b id="sum">25 <svg class="byn" viewBox="0 0 336 412" aria-hidden="true"><use href="#i-byn"/></svg></b></div>
+        <a class="btn primary" href="#order">Уточнить и заказать</a>
       </div>
     </div>
+  </section>
+
+  <section class="wrap order" id="order">
+    <div class="order-copy">
+      <h2>Оформление заказа</h2>
+      <p class="order-lead">Оставьте контакты — менеджер подтвердит наличие, точную цену и стоимость доставки.</p>
+      <ol class="steps">
+        <li><b>Выберите исполнение и количество</b><span>Старый Арбат — 135×195 / 135×150 мм · 40 мм</span></li>
+        <li><b>Оставьте заявку или позвоните</b><span>+375 (29) 757-52-65</span></li>
+        <li><b>Получите подтверждение</b><span>наличие, сроки изготовления и доставка по Гродно и области</span></li>
+      </ol>
+      <p class="order-help">Или напишите: <a href="https://wa.me/375297575265" target="_blank" rel="noopener">WhatsApp</a> · <a href="viber://chat?number=%2B375297575265">Viber</a></p>
+    </div>
+    <form class="order-form" id="orderForm" novalidate>
+      <h3>Оставить заявку</h3>
+      <label for="orderVariant">Исполнение</label>
+      <select id="orderVariant">
+        <option value="0">Серый — 25 BYN</option><option value="1">Цветной — 31 BYN</option><option value="2">Мрамор — 32 BYN</option>
+      </select>
+      <label for="orderQty">Количество, м²</label>
+      <input type="number" id="orderQty" min="0.5" step="0.5" value="1" inputmode="decimal">
+      <label for="orderName">Ваше имя</label>
+      <input type="text" id="orderName" autocomplete="name" required>
+      <label for="orderPhone">Телефон</label>
+      <input type="tel" id="orderPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required>
+      <label for="orderComment">Комментарий</label>
+      <textarea id="orderComment" rows="2" placeholder="Адрес, сроки, пожелания"></textarea>
+      <p class="order-summary" id="orderSummary"></p>
+      <label class="consent"><input type="checkbox" id="orderConsent" required><span>Согласен на обработку персональных данных</span></label>
+      <input type="text" id="orderHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+      <button type="submit" class="btn primary">Отправить заявку</button>
+      <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
   <section class="wrap text">
@@ -234,29 +268,98 @@
 (function(){
   var prices = [{"variant":"Серый","price":25},{"variant":"Цветной","price":31},{"variant":"Мрамор","price":32}];
   var unit = "м²";
-  var w = document.getElementById('w'), l = document.getElementById('l'), m = document.getElementById('m');
-  var areaEl = document.getElementById('area'), qtyEl = document.getElementById('qty'), sumEl = document.getElementById('sum');
+  var productName = "Старый Арбат";
+  var productSpecs = "135×195 / 135×150 мм · 40 мм";
+  var WORKER_URL = "https://koloritbeton-form.djtimoxa94.workers.dev";
   var bynHtml = document.querySelector('#sum svg').outerHTML;
-  function chosen(){
-    var r = document.querySelector('input[name=variant]:checked');
-    return r ? parseFloat(r.value) : prices[0].price;
-  }
   function fmt(n){ return n.toLocaleString('ru-RU').replace(/\u00A0/g,' '); }
   function num(n){ return n.toLocaleString('ru-RU',{maximumFractionDigits:1}); }
-  function calc(){
-    var a = (parseFloat(w.value)||0) * (parseFloat(l.value)||0);
-    var q = a * (parseFloat(m.value)||1.1);
-    areaEl.textContent = num(a) + ' ' + unit;
-    qtyEl.textContent = num(q) + ' ' + unit;
-    sumEl.innerHTML = fmt(Math.round(q * chosen())) + ' ' + bynHtml;
+  var current = 0;
+  var priceNow = document.getElementById('priceNow');
+  var sumEl = document.getElementById('sum');
+  var radios = Array.prototype.slice.call(document.querySelectorAll('input[name=variant]'));
+  var orderVariant = document.getElementById('orderVariant');
+  var orderQty = document.getElementById('orderQty');
+  var orderSummary = document.getElementById('orderSummary');
+  var w = document.getElementById('w'), l = document.getElementById('l'), m = document.getElementById('m'), directQty = document.getElementById('directQty');
+  var areaEl = document.getElementById('area'), qtyEl = document.getElementById('qty'), qtyPcs = document.getElementById('qtyPcs');
+  function setChips(){ radios.forEach(function(r, i){ var chip = r.closest('.chip'); if (chip) chip.classList.toggle('on', i === current); }); }
+  function setVariant(i){
+    if (i < 0 || i >= prices.length) i = 0;
+    current = i;
+    radios.forEach(function(r){ r.checked = (+r.value) === current; });
+    if (orderVariant) orderVariant.value = String(current);
+    if (priceNow) priceNow.innerHTML = fmt(prices[current].price) + ' ' + bynHtml;
+    setChips(); calc(); updateOrder();
   }
-  [w,l,m].forEach(function(el){ el.addEventListener('input', calc); el.addEventListener('change', calc); });
-  document.querySelectorAll('input[name=variant]').forEach(function(r){ r.addEventListener('change', function(){
-    document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.contains(r) && r.checked); });
-    calc();
-  });});
-  document.querySelector('.chip').classList.add('on');
-  calc();
+  function chosenPrice(){ return prices[current].price; }
+  function calc(){
+    var q = 0;
+    if (unit === 'м²' && w && l) {
+      var a = (parseFloat(w.value)||0) * (parseFloat(l.value)||0);
+      q = a * (parseFloat(m && m.value)||1.1);
+      if (areaEl) areaEl.textContent = num(a) + ' м²';
+      if (qtyEl) qtyEl.textContent = num(q) + ' м²';
+    } else if (directQty) {
+      q = parseFloat(directQty.value)||0;
+      if (qtyPcs) qtyPcs.textContent = num(q) + ' шт.';
+    }
+    if (sumEl) sumEl.innerHTML = fmt(Math.round(q * chosenPrice())) + ' ' + bynHtml;
+  }
+  function updateOrder(){
+    if (!orderQty || !orderSummary) return;
+    var q = parseFloat(orderQty.value)||0;
+    orderSummary.textContent = num(q) + ' ' + unit + ' × ' + fmt(chosenPrice()) + ' BYN = ' + fmt(Math.round(q * chosenPrice() * 100) / 100) + ' BYN';
+  }
+  radios.forEach(function(r){ r.addEventListener('change', function(){ setVariant(+r.value); }); });
+  if (orderVariant) orderVariant.addEventListener('change', function(){ setVariant(+orderVariant.value); });
+  [w,l,m,directQty].forEach(function(el){ if (!el) return; el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  if (orderQty) orderQty.addEventListener('input', updateOrder);
+  setChips();
+  calc(); updateOrder();
+  var form = document.getElementById('orderForm');
+  if (form) form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var status = document.getElementById('orderStatus');
+    var btn = form.querySelector('button[type=submit]');
+    var nameEl = document.getElementById('orderName');
+    var phoneEl = document.getElementById('orderPhone');
+    var consent = document.getElementById('orderConsent');
+    var hp = document.getElementById('orderHp');
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value.trim();
+    var digits = phone.replace(/\D/g,'');
+    var qty = parseFloat(orderQty.value)||0;
+    status.className = 'form-status error';
+    if (hp && hp.value) return;
+    if (!name) { status.textContent = 'Укажите имя.'; nameEl.focus(); return; }
+    if (digits.length !== 12 || digits.indexOf('375') !== 0) { status.textContent = 'Укажите телефон в формате +375 (XX) XXX-XX-XX.'; phoneEl.focus(); return; }
+    if (!(qty > 0)) { status.textContent = 'Укажите количество.'; orderQty.focus(); return; }
+    if (consent && !consent.checked) { status.textContent = 'Нужно согласие на обработку персональных данных.'; consent.focus(); return; }
+    var price = chosenPrice();
+    var sum = Math.round(qty * price * 100) / 100;
+    var comment = document.getElementById('orderComment').value.trim();
+    var text = 'Заявка с товарной страницы:\n' +
+      'Товар: ' + productName + ' (' + productSpecs + ')\n' +
+      'Исполнение: ' + prices[current].variant + '\n' +
+      'Количество: ' + qty + ' ' + unit + '\n' +
+      'Цена за ' + unit + ': ' + price + ' BYN\n' +
+      'Ориентировочно: ' + sum + ' BYN\n' +
+      'Имя: ' + name + '\nТелефон: ' + phone +
+      (comment ? '\nКомментарий: ' + comment : '');
+    btn.disabled = true; var old = btn.textContent; btn.textContent = 'Отправляем…';
+    try {
+      var res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, hp: hp ? hp.value : '' }) });
+      if (!res.ok) throw new Error('send failed');
+      status.className = 'form-status ok';
+      status.textContent = 'Заявка отправлена! Менеджер свяжется с вами в рабочее время.';
+      form.reset();
+      setVariant(current);
+    } catch (err) {
+      status.className = 'form-status error';
+      status.textContent = 'Не удалось отправить. Позвоните: +375 (29) 757-52-65';
+    } finally { btn.disabled = false; btn.textContent = old; }
+  });
 })();
 </script>
 </body>

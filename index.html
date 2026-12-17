@@ -96,9 +96,8 @@
 }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/font.css">
   
   <style>
     :root {
@@ -113,7 +112,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; scroll-padding-top: 95px; }
-    body { background: var(--ink); color: #fff; font-family: 'Manrope', sans-serif; line-height: 1.6; overflow-x: hidden; min-height: 100dvh; }
+    body { background: var(--ink); color: #fff; font-family: 'Golos Text', sans-serif; line-height: 1.6; overflow-x: hidden; min-height: 100dvh; }
     a { color: inherit; text-decoration: none; transition: 0.3s; }
     .container { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
 
@@ -153,7 +152,7 @@
     .hero-badge-quality { animation: cineFadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards; opacity: 0; }
     .hero-bottom { animation: cineFadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards; opacity: 0; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; border-radius: var(--r-pill); border: none; font-weight: 600; font-size: var(--fs-base); cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-family: 'Manrope', sans-serif; touch-action: manipulation; letter-spacing: 0.3px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; border-radius: var(--r-pill); border: none; font-weight: 600; font-size: var(--fs-base); cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-family: 'Golos Text', sans-serif; touch-action: manipulation; letter-spacing: 0.1px; }
     .btn:hover { transform: translateY(-3px); }
     .btn-primary { background: var(--accent-strong); color: #fff; box-shadow: 0 6px 20px rgba(199, 123, 75, 0.35); }
     .btn-primary:hover { background: var(--accent-strong-hover); box-shadow: 0 12px 35px rgba(199, 123, 75, 0.5); }
@@ -721,15 +720,21 @@
   <style id="design-v2">
     /* ---- Koloritbeton design pass 2026-12: editorial, material-first ---- */
     :root {
-      --accent: #c98a5c;
-      --accent-strong: #9c5530;
-      --accent-strong-hover: #874627;
-      --accent-text: #8a4a26;
-      --line-light: rgba(23,22,21,0.10);
+      --ink: #141413;
+      --ink-soft: #1d1c19;
+      --cream: #f6f3ee;
+      --cream-dark: #eae4da;
+      --text-dark: #171615;
+      --accent: #c27b51;
+      --accent-strong: #94502c;
+      --accent-strong-hover: #7f4221;
+      --accent-text: #864624;
+      --line-light: rgba(20,20,19,0.10);
       --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.06);
       --shadow-md: 0 10px 30px rgba(0,0,0,0.10);
       --r-lg: 18px; --r-xl: 26px;
     }
+    body, .btn, button, input, select, textarea { font-family: 'Golos Text', sans-serif; }
     ::selection { background: #9c5530; color: #fff; }
     body { letter-spacing: -0.005em; }
     .eyebrow { display: none !important; }
@@ -827,6 +832,47 @@
       .card { border-radius: 16px; }
       .service-card, .form, .worktime, .faq details { border-radius: 14px; }
       .social-links a, .msgr.viber, .msgr.tg, .msgr.wa { padding: 10px 14px; font-size: 0.82rem; }
+    }
+    /* ---- minimalist catalog filter + responsive grid ---- */
+    .catalog-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .catalog-controls .search-box { flex:1 1 240px; max-width:none; }
+    .catalog-controls .search-box input { width:100%; height:44px; padding:0 14px; background:#fff; border:1px solid rgba(23,22,21,.13); border-radius:10px; font-size:.92rem; color:var(--text-dark); }
+    .catalog-controls #catSort { height:44px; min-width:170px; padding:0 12px; background:#fff; border:1px solid rgba(23,22,21,.13); border-radius:10px; font-size:.86rem; color:#4e4a43; }
+    .catalog-controls #catReset { color:#6e6961; font-weight:500; }
+    .catalog-controls .search-box input:focus-visible, .catalog-controls #catSort:focus-visible { border-color:var(--accent-text); box-shadow:0 0 0 3px rgba(148,80,44,.16); outline:none; }
+    .tabs { display:flex; gap:2px; border-bottom:1px solid rgba(23,22,21,.12); margin:0 0 14px; padding:0; overflow-x:auto; scrollbar-width:none; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tabs .tab-btn { border:0; border-radius:0; background:transparent; padding:11px 14px; min-height:44px; font-size:.92rem; font-weight:500; color:#6f6a62; position:relative; white-space:nowrap; }
+    .tabs .tab-btn:hover { color:var(--text-dark); border-color:transparent; }
+    .tabs .tab-btn.active { background:transparent; color:var(--text-dark); border-color:transparent; }
+    .tabs .tab-btn.active::after { content:""; position:absolute; left:14px; right:14px; bottom:-1px; height:2px; background:var(--text-dark); border-radius:2px; }
+    .filter-row { display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid rgba(23,22,21,.08); margin-bottom:18px; }
+    .filter-row .color-filter { margin:0; }
+    .filter-row .color-filter-title { display:none; }
+    .filter-row .color-filter .color-slider { flex-wrap:wrap; overflow:visible; margin:0; padding:0; gap:2px; }
+    .filter-row .color-filter .color-card { flex:none; min-height:44px; padding:4px 8px 4px 4px; gap:6px; border:0; border-radius:8px; background:transparent; }
+    .filter-row .color-filter .color-card:hover { transform:none; border-color:transparent; background:rgba(23,22,21,.05); }
+    .filter-row .color-filter .color-card.active { border-color:transparent; box-shadow:none; background:rgba(20,20,19,.08); }
+    .filter-row .color-filter .color-circle { width:22px; height:22px; box-shadow:none; border:1px solid rgba(0,0,0,.12); }
+    .filter-row .color-filter .color-name { font-size:.8rem; font-weight:500; color:#5c574f; }
+    .filter-row .color-filter .palette-note { flex-basis:100%; margin:4px 0 0; font-size:.8rem; }
+    .filter-row .chips { gap:6px; }
+    .filter-row .chips .chip { min-height:44px; padding:0 12px; border-radius:9px; border:1px solid rgba(23,22,21,.13); background:transparent; font-size:.82rem; font-weight:500; color:#5c574f; }
+    .filter-row .chips .chip:hover { border-color:var(--accent-strong); }
+    .filter-row .chips .chip[aria-pressed="true"] { background:var(--text-dark); border-color:var(--text-dark); color:#fff; }
+    .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; overflow:visible; padding:0; margin:0; width:auto; scroll-snap-type:none; touch-action:auto; }
+    .product-grid .card { flex:none; width:auto; scroll-snap-align:none; }
+    .cat-count { color:#6e6961; font-size:.86rem; margin:0 0 12px; }
+    @media (max-width: 1180px) { .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width: 900px) { .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; } .product-grid .card { flex:none; width:auto; } }
+    @media (max-width: 600px) {
+      .product-grid { grid-template-columns:1fr; gap:16px; }
+      .catalog-controls { flex-direction:column; align-items:stretch; gap:8px; }
+      .catalog-controls #catSort { width:100%; }
+      .catalog-controls #catReset { align-self:flex-start; }
+      .filter-row { gap:4px 12px; }
+      .filter-row .color-filter .color-slider { flex-wrap:wrap; overflow:visible; margin:0; padding:0; }
+      .tabs { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
     }
   </style>
   <noscript><style>.animate-on-scroll { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -929,30 +975,32 @@
       <h2 data-i18n="catalog-title">Широкий выбор<br>бетонных изделий</h2>
       <p data-i18n="catalog-lead">Разнообразие форм, цветов и фактур для любых задач</p>
     </div>
-    <div class="color-filter">
-      <span class="color-filter-title" data-i18n="palette-title">Цветовая гамма</span>
-      <div class="color-slider-wrapper">
-      <div class="color-slider" id="colorSlider">
-        <div class="color-card"><div class="color-circle" style="background:#9CA3AF"></div><div class="color-name" data-i18n="color-gray">Серый</div></div>
-        <div class="color-card"><div class="color-circle" style="background:#E11D48"></div><div class="color-name" data-i18n="color-red">Красный</div></div>
-        <div class="color-card"><div class="color-circle" style="background:#F59E0B"></div><div class="color-name" data-i18n="color-yellow">Желтый</div></div>
-        <div class="color-card"><div class="color-circle" style="background:#10B981"></div><div class="color-name" data-i18n="color-green">Зеленый</div></div>
-        <div class="color-card"><div class="color-circle" style="background:#3B82F6"></div><div class="color-name" data-i18n="color-blue">Синий</div></div>
-        <div class="color-card"><div class="color-circle" style="background:#F3F4F6;"></div><div class="color-name" data-i18n="color-marble">Мрамор</div></div>
-        <div class="color-card"><div class="color-circle" style="background:#78350F"></div><div class="color-name" data-i18n="color-brown">Коричневый</div></div>
-      </div>
-    </div>
-      <p id="paletteNote" class="palette-note" hidden></p>
-    </div>
-    <div class="catalog-tools">
+    <div class="catalog-controls">
       <label class="search-box"><span class="sr-only">Поиск</span><input type="search" id="catSearch" placeholder="Поиск по каталогу" autocomplete="off" enterkeyhint="search"></label>
+      <select id="catSort" aria-label="Сортировка"><option value="">Сортировка</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select>
+      <button type="button" id="catReset" class="link-btn" hidden>Сбросить</button>
+    </div>
+    <div class="tabs" role="tablist"></div>
+    <div class="filter-row">
+      <div class="color-filter">
+        <span class="color-filter-title" data-i18n="palette-title">Цвет</span>
+        <div class="color-slider-wrapper">
+        <div class="color-slider" id="colorSlider">
+          <div class="color-card"><div class="color-circle" style="background:#9CA3AF"></div><div class="color-name" data-i18n="color-gray">Серый</div></div>
+          <div class="color-card"><div class="color-circle" style="background:#E11D48"></div><div class="color-name" data-i18n="color-red">Красный</div></div>
+          <div class="color-card"><div class="color-circle" style="background:#F59E0B"></div><div class="color-name" data-i18n="color-yellow">Желтый</div></div>
+          <div class="color-card"><div class="color-circle" style="background:#10B981"></div><div class="color-name" data-i18n="color-green">Зеленый</div></div>
+          <div class="color-card"><div class="color-circle" style="background:#3B82F6"></div><div class="color-name" data-i18n="color-blue">Синий</div></div>
+          <div class="color-card"><div class="color-circle" style="background:#F3F4F6;"></div><div class="color-name" data-i18n="color-marble">Мрамор</div></div>
+          <div class="color-card"><div class="color-circle" style="background:#78350F"></div><div class="color-name" data-i18n="color-brown">Коричневый</div></div>
+        </div>
+      </div>
+        <p id="paletteNote" class="palette-note" hidden></p>
+      </div>
       <div class="chips" id="thickChips" role="group" aria-label="Толщина" hidden></div>
       <div class="chips" id="tagChips" role="group" aria-label="Назначение" hidden></div>
-      <select id="catSort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select>
-      <button type="button" id="catReset" class="link-btn" hidden>Сбросить фильтры</button>
     </div>
     <p id="catCount" class="cat-count" aria-live="polite" hidden></p>
-    <div class="tabs" role="tablist"></div>
     <div id="tabContents"></div>
     <p class="catalog-cta">Не уверены в количестве? <a href="#calculator">Рассчитайте площадь и стоимость</a></p>
   </div>
@@ -2182,7 +2230,7 @@
     $("catSearch").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { catState.q = e.target.value.trim(); renderCatalog(); }, 180); });
     $("catSort").addEventListener("change", (e) => { catState.sort = e.target.value; renderCatalog(); });
     $("catReset").addEventListener("click", resetCatalogFilters);
-    document.querySelector(".catalog-tools").addEventListener("click", (e) => {
+    document.querySelector(".filter-row").addEventListener("click", (e) => {
       const b = e.target.closest(".chip"); if (!b) return;
       if (b.dataset.th !== undefined) catState.thick = catState.thick === b.dataset.th ? "" : b.dataset.th;
       if (b.dataset.tag !== undefined) catState.tag = catState.tag === b.dataset.tag ? "" : b.dataset.tag;
