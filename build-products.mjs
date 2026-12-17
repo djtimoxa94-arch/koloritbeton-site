@@ -185,6 +185,7 @@ function page(it, siblings) {
 <link rel="preload" href="../../assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/font.css">
 <link rel="stylesheet" href="../../assets/product.css">
+<script src="../../assets/motion.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld, null, 1)}</script>
 </head>
 <body>

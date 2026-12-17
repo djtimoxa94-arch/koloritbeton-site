@@ -1008,6 +1008,37 @@
       .mobile-lang span { color:#9a958d; font-size:.82rem; }
       .mobile-lang .lang-btn { font-size:1rem; min-height:44px; padding:0 10px; }
     }
+    /* ===== motion: restrained, Apple-like (only transform/opacity) ===== */
+    :root { --ease-smooth: cubic-bezier(.22, 1, .36, 1); }
+    .animate-on-scroll.reveal-init { opacity:0 !important; transform:translate3d(0,18px,0) !important; transition: opacity .75s var(--ease-smooth), transform .75s var(--ease-smooth) !important; will-change: opacity, transform; }
+    .animate-on-scroll.reveal-init.visible { opacity:1 !important; transform:none !important; will-change:auto; }
+    .animate-on-scroll.reveal-init.visible .card,
+    .animate-on-scroll.reveal-init.visible .service-card,
+    .animate-on-scroll.reveal-init.visible .work-card,
+    .animate-on-scroll.reveal-init.visible .checks li,
+    .animate-on-scroll.reveal-init.visible .dcard,
+    .animate-on-scroll.reveal-init.visible .stat,
+    .animate-on-scroll.reveal-init.visible .tab-content.active .card { animation: kbItemIn .55s var(--ease-smooth) backwards; animation-delay: calc(min(var(--i, 0), 6) * 45ms); }
+    @keyframes kbItemIn { from { opacity:0; transform:translate3d(0,12px,0); } to { opacity:1; transform:none; } }
+    .card, .service-card, .work-card, .dcard, .btn, .tab-btn, .floating-call { transition-timing-function: var(--ease-smooth); }
+    .btn:active, .btn-primary:active { transform: scale(.975); }
+    .work-card img { transition: transform .7s var(--ease-smooth); }
+    .card-img { transition: transform .7s var(--ease-smooth); }
+    .modal.show { animation: kbFade .24s ease both; }
+    .lb .modal-content { animation: kbLbIn .4s var(--ease-smooth) both; }
+    @keyframes kbFade { from { opacity:0; } to { opacity:1; } }
+    @keyframes kbLbIn { from { opacity:0; transform:translate3d(0,12px,0) scale(.965); } to { opacity:1; transform:none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll.reveal-init { opacity:1 !important; transform:none !important; transition:none !important; }
+      .animate-on-scroll.reveal-init.visible .card,
+      .animate-on-scroll.reveal-init.visible .service-card,
+      .animate-on-scroll.reveal-init.visible .work-card,
+      .animate-on-scroll.reveal-init.visible .checks li,
+      .animate-on-scroll.reveal-init.visible .dcard,
+      .animate-on-scroll.reveal-init.visible .stat,
+      .animate-on-scroll.reveal-init.visible .tab-content.active .card { animation:none !important; }
+      .modal.show, .lb .modal-content { animation:none !important; }
+    }
   </style>
   <noscript><style>.animate-on-scroll { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script type="application/ld+json">
@@ -2479,6 +2510,7 @@
   document.querySelectorAll(".animate-on-scroll").forEach(sec => sec.querySelectorAll(".color-card, .service-card, .work-card, .checks li, .dcard, .stat").forEach((el, i) => el.style.setProperty("--i", i)));
   document.querySelectorAll(".mobile-menu a").forEach((a, i) => a.style.setProperty("--i", i));
 
+  const revealSections = [...document.querySelectorAll(".animate-on-scroll")];
   const observer = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -2486,11 +2518,14 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
 
-  document.querySelectorAll(".animate-on-scroll").forEach(section => {
+  revealSections.forEach(section => {
+    section.classList.add("reveal-init");
     observer.observe(section);
   });
+  // Страховка: ни одна секция не должна остаться невидимой при сбое наблюдателя.
+  window.setTimeout(() => revealSections.forEach(s => s.classList.add("visible")), 4000);
 
   document.querySelector(".tabs").addEventListener("click", (e) => {
     const btn = e.target.closest(".tab-btn"); if (!btn) return;

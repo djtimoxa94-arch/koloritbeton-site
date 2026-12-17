@@ -51,6 +51,7 @@ function head({ title, desc, url, image, ld, R }) {
 <link rel="preload" href="${R}assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${R}assets/font.css">
 <link rel="stylesheet" href="${R}assets/product.css">
+<script src="${R}assets/motion.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>`;
 }
