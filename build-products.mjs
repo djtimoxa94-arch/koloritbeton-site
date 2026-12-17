@@ -230,7 +230,7 @@ function page(it, siblings) {
         <a class="btn ghost" href="tel:+375297575265">Позвонить</a>
         <a class="btn ghost" href="../../#item=${encodeURIComponent(it.name)}">В корзину</a>
       </div>
-      <p class="note">Цена за ${esc(it.cat.unit)}, без доставки. Цвет на фото условный — точный оттенок подберём по образцам. Доставка по Гродно и области.</p>
+      <p class="note">Цена за ${esc(it.cat.unit)}, без доставки. Цвет на фото условный — точный оттенок покажем на образцах на производстве. Доставка по Гродно и области.</p>
     </div>
   </section>
 

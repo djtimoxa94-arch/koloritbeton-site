@@ -949,7 +949,7 @@
     .lb-img { display:block; width:auto; height:auto; max-width:100%; max-height:84vh; border-radius:14px; box-shadow:0 22px 60px rgba(0,0,0,.55); }
     .lb-color .lb-img { max-width:min(360px,72vw); max-height:72vh; border-radius:50%; box-shadow:0 18px 50px rgba(0,0,0,.45); }
     .lb-work .lb-img { max-width:min(760px,92vw); max-height:82vh; }
-    .dock--down { transform: translateY(150%); }
+    .mobile-lang { display:none; }
     @media (min-width: 1181px) {
       .header-inner { gap:18px; }
       .brand { flex:0 0 auto; margin-right:0; }
@@ -994,6 +994,19 @@
       .catalog-cta { margin-top:14px; }
       .samples-cta { margin-top:14px; }
       .cta-box { padding:18px; }
+      /* iPhone fixes: no huge search gap, full brand, language in menu */
+      .catalog-controls .search-box { flex:0 0 auto; width:100%; }
+      .catalog-controls .search-box input { height:46px; }
+      .brand { flex:0 0 auto; max-width:calc(100% - 100px); gap:8px; }
+      .brand-copy b { font-size:.76rem; letter-spacing:.2px; overflow:visible; text-overflow:clip; }
+      .brand-logo { width:32px; height:32px; }
+      .header-actions { gap:4px; }
+      .cart-icon-btn { width:38px; height:38px; }
+      .menu-toggle { width:28px; }
+      .lang-switch { display:none; }
+      .mobile-lang { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); }
+      .mobile-lang span { color:#9a958d; font-size:.82rem; }
+      .mobile-lang .lang-btn { font-size:1rem; min-height:44px; padding:0 10px; }
     }
   </style>
   <noscript><style>.animate-on-scroll { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -1048,6 +1061,11 @@
   <a href="#services" class="nav-link">Производство</a>
   <a href="#about" class="nav-link">О компании</a>
   <a href="#contacts" class="nav-link">Контакты</a>
+  <div class="mobile-lang" aria-label="Язык сайта">
+    <span>Язык:</span>
+    <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+    <button type="button" class="lang-btn" data-lang="be">BE</button>
+  </div>
 </div>
 
 <section class="hero" id="home">
@@ -1125,7 +1143,7 @@
         <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-14.webp')" aria-label="Образец цвета 14 — увеличить"><img src="img/colors/color-14.webp" alt="Образец цвета бетона 14" width="36" height="36" loading="lazy"></button>
         <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-15.webp')" aria-label="Образец цвета 15 — увеличить"><img src="img/colors/color-15.webp" alt="Образец цвета бетона 15" width="36" height="36" loading="lazy"></button>
       </div>
-      <button type="button" class="samples-link" onclick="requestSamples()" data-goal="samples_click">Заказать образцы</button>
+      <button type="button" class="samples-link" onclick="requestVisit()" data-goal="visit_request">Посмотреть образцы</button>
       <div class="chips" id="thickChips" role="group" aria-label="Толщина" hidden></div>
       <div class="chips" id="tagChips" role="group" aria-label="Назначение" hidden></div>
     </div>
@@ -1134,8 +1152,8 @@
     <div id="tabContents"></div>
     <p class="catalog-cta">Не уверены в количестве? <a href="#calculator">Рассчитайте площадь и стоимость</a></p>
     <div class="samples-cta">
-      <div><b>Не можете выбрать цвет?</b><span>Привезём образцы — посмотрите фактуру и оттенок вживую.</span></div>
-      <button type="button" class="btn btn-primary" onclick="requestSamples()" data-goal="samples_click">Заказать образцы</button>
+      <div><b>Не можете выбрать цвет?</b><span>Приезжайте на производство — покажем фактуру и оттенок вживую.</span></div>
+      <button type="button" class="btn btn-primary" onclick="requestVisit()" data-goal="visit_request">Приехать посмотреть</button>
     </div>
   </div>
 </section>
@@ -2550,14 +2568,14 @@
     track("delivery_request");
   }
 
-  function requestSamples() {
+  function requestVisit() {
     const msg = $("userMsg");
-    if (msg) msg.value = "Хочу заказать образцы плитки. Подскажите, пожалуйста, какие цвета есть и как их получить.";
+    if (msg) msg.value = "Хочу приехать посмотреть образцы плитки на производстве. Подскажите, пожалуйста, когда можно приехать.";
     const contacts = $("contacts");
     if (contacts) contacts.scrollIntoView({ behavior: "smooth" });
     setTimeout(() => { const n = $("userName"); if (n) n.focus({ preventScroll: true }); }, 700);
-    showToast("Оставьте имя и телефон — привезём образцы");
-    track("samples_request");
+    showToast("Оставьте имя и телефон — договоримся о визите");
+    track("visit_request");
   }
 
   function openPolicy(e) {
@@ -2634,19 +2652,6 @@
     let rt = 0; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (cur >= 0 && dock.offsetWidth) setActive(cur, true); }, 120); });
     document.addEventListener("focusin", (e) => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) dock.classList.add("dock--hide"); });
     document.addEventListener("focusout", () => dock.classList.remove("dock--hide"));
-    // Нижний бар: прячется при скролле вниз, возвращается при скролле вверх.
-    let lastScrollY = window.scrollY, scrollTicking = false;
-    function onDockScroll() {
-      const y = window.scrollY, dy = y - lastScrollY;
-      scrollTicking = false;
-      if (Math.abs(dy) < 8) return;
-      if (y < 100 || dy < 0) dock.classList.remove("dock--down");
-      else if (y > 140) dock.classList.add("dock--down");
-      lastScrollY = y;
-    }
-    window.addEventListener("scroll", () => {
-      if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onDockScroll); }
-    }, { passive: true });
     if (dock.offsetWidth) setActive(0, true);
   })();
 
