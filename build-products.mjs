@@ -11,7 +11,8 @@
  * Страницы статические: поисковик видит весь текст сразу, без JS.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { buildContentPages, HELP_BY_CAT, POST_TITLES } from "./content-pages.mjs";
 
 const ARGS = process.argv.slice(2);
 const OUT = (() => { const i = ARGS.indexOf("--out"); return i >= 0 ? ARGS[i + 1] : "products"; })();
@@ -151,7 +152,7 @@ function page(it, siblings) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: SITE + "/" },
-          { "@type": "ListItem", position: 2, name: it.cat.label, item: `${SITE}/#catalog` },
+          { "@type": "ListItem", position: 2, name: it.cat.label, item: `${SITE}/${it.cat.slug}/` },
           { "@type": "ListItem", position: 3, name: it.name, item: url }
         ]
       }
@@ -166,6 +167,8 @@ function page(it, siblings) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141413">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://www.googletagmanager.com https://www.google-analytics.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru https://www.google-analytics.com https://*.google-analytics.com https://*.yandex.ru https://*.yandex.by; connect-src 'self' https://koloritbeton-form.djtimoxa94.workers.dev https://docs.google.com https://*.googleusercontent.com https://mc.yandex.ru https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com; frame-src https://yandex.by https://yandex.ru https://yandex.com https://*.yandex.by https://*.yandex.ru https://*.yandex.com; base-uri 'self'; form-action 'self' https://koloritbeton-form.djtimoxa94.workers.dev; object-src 'none'">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc.slice(0, 300))}">
 <link rel="canonical" href="${url}">
@@ -195,7 +198,8 @@ function page(it, siblings) {
     </a>
     <nav class="hdr-nav">
       <a href="../../#catalog">Каталог</a>
-      <a href="../../#services">Услуги</a>
+      <a href="../../${it.cat.slug}/">${esc(it.cat.label)}</a>
+      <a href="../../blog/">Статьи</a>
       <a href="../../#contacts">Контакты</a>
     </nav>
     <a class="hdr-tel" href="tel:+375297575265">+375 (29) 757-52-65</a>
@@ -204,7 +208,7 @@ function page(it, siblings) {
 
 <main>
   <div class="wrap crumbs" aria-label="Хлебные крошки">
-    <a href="../../">Главная</a><span>/</span><a href="../../#catalog">${esc(it.cat.label)}</a><span>/</span><b>${esc(it.name)}</b>
+    <a href="../../">Главная</a><span>/</span><a href="../../${it.cat.slug}/">${esc(it.cat.label)}</a><span>/</span><b>${esc(it.name)}</b>
   </div>
 
   <section class="wrap hero-grid">
@@ -270,7 +274,7 @@ function page(it, siblings) {
         <li><b>Оставьте заявку или позвоните</b><span>+375 (29) 757-52-65</span></li>
         <li><b>Получите подтверждение</b><span>наличие, сроки изготовления и доставка по Гродно и области</span></li>
       </ol>
-      <p class="order-help">Или напишите: <a href="https://wa.me/375297575265" target="_blank" rel="noopener">WhatsApp</a> · <a href="viber://chat?number=%2B375297575265">Viber</a></p>
+      <p class="order-help">Или напишите: <a href="https://wa.me/375297575265" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="viber://chat?number=%2B375297575265" rel="noopener noreferrer">Viber</a></p>
     </div>
     <form class="order-form" id="orderForm" novalidate>
       <h3>Оставить заявку</h3>
@@ -279,13 +283,13 @@ function page(it, siblings) {
         ${it.prices.map((p, i) => `<option value="${i}">${esc(p.variant)} — ${money(p.price)} BYN</option>`).join("")}
       </select>
       <label for="orderQty">Количество, ${esc(it.cat.unit)}</label>
-      <input type="number" id="orderQty" min="${it.cat.unit === "м²" ? "0.5" : "1"}" step="${it.cat.unit === "м²" ? "0.5" : "1"}" value="1" inputmode="decimal">
+      <input type="number" id="orderQty" min="${it.cat.unit === "м²" ? "0.5" : "1"}" max="100000" step="${it.cat.unit === "м²" ? "0.5" : "1"}" value="1" inputmode="decimal">
       <label for="orderName">Ваше имя</label>
-      <input type="text" id="orderName" autocomplete="name" required>
+      <input type="text" id="orderName" autocomplete="name" required maxlength="80">
       <label for="orderPhone">Телефон</label>
-      <input type="tel" id="orderPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required>
+      <input type="tel" id="orderPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required maxlength="25">
       <label for="orderComment">Комментарий</label>
-      <textarea id="orderComment" rows="2" placeholder="Адрес, сроки, пожелания"></textarea>
+      <textarea id="orderComment" rows="2" placeholder="Адрес, сроки, пожелания" maxlength="500"></textarea>
       <p class="order-summary" id="orderSummary"></p>
       <label class="consent"><input type="checkbox" id="orderConsent" required><span>Согласен на обработку персональных данных</span></label>
       <input type="text" id="orderHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
@@ -311,6 +315,12 @@ function page(it, siblings) {
     <p class="note">Разгрузка — 30 BYN. Точную стоимость доставки менеджер считает по объёму и адресу.</p>
   </section>
 
+  ${(() => {
+    const links = (HELP_BY_CAT[it.cat.slug] || []).filter(s => POST_TITLES[s]);
+    if (!links.length) return "";
+    return `<section class="wrap"><div class="help-links"><b>Полезно знать</b>${links.map(s => `<a href="../../blog/${s}/">${esc(POST_TITLES[s])}</a>`).join("")}</div></section>`;
+  })()}
+
   <section class="wrap related">
     <h2>Ещё ${esc(it.cat.label.toLowerCase())}</h2>
     <div class="cards">
@@ -325,7 +335,7 @@ function page(it, siblings) {
 <footer class="ftr">
   <div class="wrap ftr-in">
     <p>© 2022–${new Date().getFullYear()} Koloritbeton · УНП 591299505 · г. Гродно, Гожская ул., 2А</p>
-    <p><a href="tel:+375297575265">+375 (29) 757-52-65</a> · <a href="../../#contacts">Контакты</a></p>
+    <p><a href="tel:+375297575265">+375 (29) 757-52-65</a> · <a href="../../blog/">Статьи</a> · <a href="../../#contacts">Контакты</a></p>
   </div>
 </footer>
 
@@ -336,6 +346,7 @@ function page(it, siblings) {
   var productName = ${JSON.stringify(it.name)};
   var productSpecs = ${JSON.stringify(it.specs)};
   var WORKER_URL = "https://koloritbeton-form.djtimoxa94.workers.dev";
+  var formLoadedAt = Date.now();
   var bynHtml = document.querySelector('#sum svg').outerHTML;
   function fmt(n){ return n.toLocaleString('ru-RU').replace(/\\u00A0/g,' '); }
   function num(n){ return n.toLocaleString('ru-RU',{maximumFractionDigits:1}); }
@@ -391,19 +402,22 @@ function page(it, siblings) {
     var phoneEl = document.getElementById('orderPhone');
     var consent = document.getElementById('orderConsent');
     var hp = document.getElementById('orderHp');
-    var name = nameEl.value.trim();
-    var phone = phoneEl.value.trim();
+    var name = nameEl.value.trim().slice(0, 80);
+    var phone = phoneEl.value.trim().slice(0, 25);
     var digits = phone.replace(/\\D/g,'');
     var qty = parseFloat(orderQty.value)||0;
     status.className = 'form-status error';
     if (hp && hp.value) return;
+    if (Date.now() - formLoadedAt < 2000) return;
+    var lastOrder = 0; try { lastOrder = +(localStorage.getItem('kb_order_ts') || 0); } catch (e) {}
+    if (lastOrder && Date.now() - lastOrder < 30000) { status.textContent = 'Заявка уже отправлена. Если нужно повторить — позвоните: +375 (29) 757-52-65'; return; }
     if (!name) { status.textContent = 'Укажите имя.'; nameEl.focus(); return; }
     if (digits.length !== 12 || digits.indexOf('375') !== 0) { status.textContent = 'Укажите телефон в формате +375 (XX) XXX-XX-XX.'; phoneEl.focus(); return; }
     if (!(qty > 0)) { status.textContent = 'Укажите количество.'; orderQty.focus(); return; }
     if (consent && !consent.checked) { status.textContent = 'Нужно согласие на обработку персональных данных.'; consent.focus(); return; }
     var price = chosenPrice();
     var sum = Math.round(qty * price * 100) / 100;
-    var comment = document.getElementById('orderComment').value.trim();
+    var comment = document.getElementById('orderComment').value.trim().slice(0, 500);
     var text = 'Заявка с товарной страницы:\\n' +
       'Товар: ' + productName + ' (' + productSpecs + ')\\n' +
       'Исполнение: ' + prices[current].variant + '\\n' +
@@ -416,6 +430,7 @@ function page(it, siblings) {
     try {
       var res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, hp: hp ? hp.value : '' }) });
       if (!res.ok) throw new Error('send failed');
+      try { localStorage.setItem('kb_order_ts', String(Date.now())); } catch (err) {}
       status.className = 'form-status ok';
       status.textContent = 'Заявка отправлена! Менеджер свяжется с вами в рабочее время.';
       form.reset();
@@ -461,4 +476,16 @@ writeFileSync(join(OUT, "sitemap-products.xml"),
   urls.map(u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`).join("\n") +
   `\n</urlset>\n`, "utf8");
 
-console.log(`готово: ${n} страниц в ${OUT}/, sitemap-products.xml на ${urls.length} URL`);
+/* ---------- категории и статьи ---------- */
+const content = buildContentPages({ items, money, SITE, esc });
+for (const pg of content.pages) {
+  const full = join(OUT, pg.path);
+  mkdirSync(dirname(full), { recursive: true });
+  writeFileSync(full, pg.html, "utf8");
+}
+writeFileSync(join(OUT, "sitemap-pages.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  content.urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join("\n") +
+  `\n</urlset>\n`, "utf8");
+
+console.log(`готово: ${n} товарных, ${content.pages.length} категорий/статей в ${OUT}/; sitemap-products.xml (${urls.length}), sitemap-pages.xml (${content.urls.length})`);

@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#171615">
+  <meta name="theme-color" content="#141413">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://www.googletagmanager.com https://www.google-analytics.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://placehold.co https://mc.yandex.ru https://www.google-analytics.com https://*.google-analytics.com https://*.yandex.ru https://*.yandex.by; connect-src 'self' https://koloritbeton-form.djtimoxa94.workers.dev https://docs.google.com https://*.googleusercontent.com https://mc.yandex.ru https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://*.yandex.ru https://*.yandex.by; frame-src https://yandex.by https://yandex.ru https://yandex.com https://*.yandex.by https://*.yandex.ru https://*.yandex.com https://mc.yandex.ru; base-uri 'self'; form-action 'self' https://koloritbeton-form.djtimoxa94.workers.dev; object-src 'none'">
   <script>
   (function(){var d=new Date(),m=d.getMonth(),h=d.getHours(),w=(m>=10||m<=1),day=w?(h>=9&&h<19):(h>=6&&h<22),mob=matchMedia("(max-width: 800px)").matches,b=day?"hero-bg":"hero-night";window.__hero={base:b,mob:mob};var l=document.createElement("link");l.rel="preload";l.as="image";l.href="img/"+b+(mob?"-800":"")+".webp";l.setAttribute("fetchpriority","high");document.head.appendChild(l);})();
   </script>
@@ -842,6 +844,48 @@
       .service-card, .form, .worktime, .faq details { border-radius: 14px; }
       .social-links a, .msgr.viber, .msgr.tg, .msgr.wa { padding: 10px 14px; font-size: 0.82rem; }
     }
+    /* ---- header contacts + reviews + samples CTA ---- */
+    .hdr-call { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:600; color:#fff; white-space:nowrap; padding:9px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.18); transition:border-color .2s,color .2s; }
+    .hdr-call:hover { border-color:var(--copper); color:var(--copper); }
+    .hdr-wa { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid rgba(255,255,255,.18); color:#fff; transition:border-color .2s,color .2s; }
+    .hdr-wa:hover { border-color:var(--copper); color:var(--copper); }
+    .hdr-wa svg { width:18px; height:18px; fill:currentColor; }
+    .samples-cta { margin-top:20px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; background:#fff; border:1px solid rgba(23,22,21,.08); border-radius:14px; padding:18px 22px; }
+    .samples-cta div { display:flex; flex-direction:column; gap:2px; }
+    .samples-cta b { font-family:'Unbounded',sans-serif; font-size:.88rem; font-weight:600; }
+    .samples-cta span { font-size:.84rem; color:#6e6961; }
+    .samples-cta .btn { min-height:44px; padding:10px 18px; font-size:.74rem; }
+    .delivery-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .delivery-actions .btn { min-height:46px; }
+    .delivery-actions .btn.ghost { color:#fff; border-color:rgba(255,255,255,.28); background:transparent; }
+    .delivery-actions .btn.ghost:hover { border-color:var(--copper); color:var(--copper); }
+    .guide-links { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-size:.86rem; }
+    .guide-links b { font-family:'Unbounded',sans-serif; font-size:.76rem; margin-right:4px; }
+    .guide-links a { color:var(--accent-text); text-decoration:underline; text-underline-offset:2px; }
+    .footer-nav { flex-basis:100%; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.82rem; }
+    .footer-nav a { opacity:.85; }
+    .footer-nav a:hover { opacity:1; color:var(--copper); }
+    .map-links { margin:10px 0 0; font-size:.82rem; color:#a09b92; }
+    .map-links a { color:#d8d2c8; border-bottom:1px solid rgba(255,255,255,.22); }
+    .map-links a:hover { color:var(--copper); border-color:var(--copper); }
+    .reviews-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:26px; }
+    .reviews-head h2 { margin:0 0 8px; }
+    .reviews-head p { margin:0; color:#6e6961; max-width:56ch; font-size:.92rem; }
+    .rating-box { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid rgba(23,22,21,.08); border-radius:14px; padding:14px 18px; flex-wrap:wrap; }
+    .rating-score { font-family:'Unbounded',sans-serif; font-size:2rem; font-weight:700; letter-spacing:-.03em; line-height:1; }
+    .rating-meta { display:flex; flex-direction:column; line-height:1.35; font-size:.8rem; color:#6e6961; }
+    .rating-meta b { color:var(--text-dark); font-weight:600; font-size:.86rem; }
+    .rating-box a { font-size:.8rem; font-weight:600; color:var(--accent-text); border-bottom:1px solid rgba(148,80,44,.4); white-space:nowrap; }
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .review-card { background:#fff; border:1px solid rgba(23,22,21,.07); border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .review-card p { margin:0; font-size:.98rem; line-height:1.55; color:#26241f; }
+    .review-card footer { display:flex; justify-content:space-between; gap:10px; align-items:baseline; border-top:1px solid rgba(23,22,21,.08); padding-top:12px; }
+    .review-card footer b { font-size:.84rem; font-weight:600; }
+    .review-card footer span { font-size:.74rem; color:#77726a; white-space:nowrap; }
+    .reviews-note { margin:18px 0 0; font-size:.85rem; color:#6e6961; }
+    .reviews-note a { color:var(--accent-text); text-decoration:underline; text-underline-offset:2px; }
+    @media (max-width: 900px) { .hdr-call, .hdr-wa { display:none; } .reviews-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 600px) { .reviews-grid { grid-template-columns:1fr; } .reviews-head { align-items:flex-start; } .rating-box { width:100%; } .samples-cta { padding:16px; } .samples-cta .btn { width:100%; } }
     /* ---- minimalist catalog filter + responsive grid ---- */
     .catalog-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
     .catalog-controls .search-box { flex:1 1 240px; max-width:none; }
@@ -872,19 +916,18 @@
     .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; overflow:visible; padding:0; margin:0; width:auto; scroll-snap-type:none; touch-action:auto; }
     .product-grid .card { flex:none; width:auto; scroll-snap-align:none; }
     .cat-count { color:#6e6961; font-size:.86rem; margin:0 0 12px; }
-    /* ---- old-site photo transfer: colors + works ---- */
-    .colors-block { margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(23,22,21,.10); }
-    .colors-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-    .colors-head h3 { margin:0; font-size:1.35rem; letter-spacing:-.02em; }
-    .colors-head p { margin:0; color:#6e6961; font-size:.88rem; max-width:58ch; }
-    .color-gallery { display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); gap:10px; }
-    .color-gallery .swatch { padding:6px; border:1px solid rgba(23,22,21,.08); border-radius:12px; background:#faf8f4; cursor:zoom-in; aspect-ratio:1; display:flex; align-items:center; justify-content:center; transition:border-color .2s, transform .2s; }
-    .color-gallery .swatch:hover { border-color:var(--accent-strong); transform:translateY(-2px); }
-    .color-gallery .swatch img { width:100%; height:100%; object-fit:contain; }
+    /* ---- photo swatches in the filter row + works ---- */
+    .filter-label { font-size:.76rem; font-weight:500; color:#6e6961; margin-right:2px; }
+    .swatch-strip { display:flex; align-items:center; gap:3px; flex-wrap:nowrap; overflow-x:auto; max-width:100%; min-width:0; scrollbar-width:none; padding:2px 0; }
+    .swatch-strip::-webkit-scrollbar { display:none; }
+    .swatch-mini { flex:none; width:34px; height:34px; padding:2px; border:1px solid transparent; border-radius:50%; background:transparent; cursor:zoom-in; transition:border-color .2s, transform .2s; display:flex; align-items:center; justify-content:center; }
+    .swatch-mini:hover { border-color:var(--accent-strong); transform:translateY(-2px); }
+    .swatch-mini img { width:100%; height:100%; object-fit:contain; display:block; }
+    .samples-link { flex:none; background:none; border:0; border-bottom:1px solid rgba(148,80,44,.5); color:var(--accent-text); font-family:'Golos Text',sans-serif; font-size:.8rem; font-weight:600; padding:4px 0; cursor:pointer; white-space:nowrap; }
+    .samples-link:hover { border-bottom-color:var(--accent-text); }
     .work-card { position:relative; cursor:zoom-in; }
     .work-title { position:absolute; left:14px; bottom:12px; color:#fff; font-size:.8rem; font-weight:600; background:rgba(20,20,19,.55); padding:5px 10px; border-radius:8px; backdrop-filter:blur(6px); }
-    @media (max-width: 900px) { .color-gallery { grid-template-columns:repeat(8, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .color-gallery { grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; } .colors-block { margin-top:30px; } }
+    @media (max-width: 600px) { .filter-label { display:none; } .swatch-strip { flex:1 1 100%; } }
     @media (max-width: 1180px) { .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     @media (max-width: 900px) { .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; } .product-grid .card { flex:none; width:auto; } }
     @media (max-width: 600px) {
@@ -918,10 +961,13 @@
       <a href="#calculator">Калькулятор</a>
       <a href="#delivery">Доставка</a>
       <a href="#works">Наши работы</a>
+      <a href="blog/">Статьи</a>
       <a href="#services">Производство</a>
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="header-actions">
+      <a class="hdr-call" href="tel:+375297575265" data-goal="call_click" aria-label="Позвонить: +375 (29) 757-52-65"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.11 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.69 2.8a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0122 16.92z"/></svg><span>+375 (29) 757-52-65</span></a>
+      <a class="hdr-wa" href="https://wa.me/375297575265" target="_blank" rel="noopener noreferrer" data-goal="messenger_click" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.04 0 1.21.88 2.37 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.18-.48-.3z"/></svg></a>
       <button class="cart-icon-btn" onclick="openCartModal()" aria-label="Корзина">
         <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
         <span class="cart-badge" id="cartCount">0</span>
@@ -942,6 +988,7 @@
   <a href="#calculator" class="nav-link">Калькулятор</a>
   <a href="#delivery" class="nav-link">Доставка</a>
   <a href="#works" class="nav-link">Наши работы</a>
+  <a href="blog/" class="nav-link">Статьи</a>
   <a href="#services" class="nav-link">Производство</a>
   <a href="#about" class="nav-link">О компании</a>
   <a href="#contacts" class="nav-link">Контакты</a>
@@ -1004,49 +1051,34 @@
     </div>
     <div class="tabs" role="tablist"></div>
     <div class="filter-row">
-      <div class="color-filter">
-        <span class="color-filter-title" data-i18n="palette-title">Цвет</span>
-        <div class="color-slider-wrapper">
-        <div class="color-slider" id="colorSlider">
-          <div class="color-card"><div class="color-circle" style="background:#9CA3AF"></div><div class="color-name" data-i18n="color-gray">Серый</div></div>
-          <div class="color-card"><div class="color-circle" style="background:#E11D48"></div><div class="color-name" data-i18n="color-red">Красный</div></div>
-          <div class="color-card"><div class="color-circle" style="background:#F59E0B"></div><div class="color-name" data-i18n="color-yellow">Желтый</div></div>
-          <div class="color-card"><div class="color-circle" style="background:#10B981"></div><div class="color-name" data-i18n="color-green">Зеленый</div></div>
-          <div class="color-card"><div class="color-circle" style="background:#3B82F6"></div><div class="color-name" data-i18n="color-blue">Синий</div></div>
-          <div class="color-card"><div class="color-circle" style="background:#F3F4F6;"></div><div class="color-name" data-i18n="color-marble">Мрамор</div></div>
-          <div class="color-card"><div class="color-circle" style="background:#78350F"></div><div class="color-name" data-i18n="color-brown">Коричневый</div></div>
-        </div>
+      <span class="filter-label">Цвета</span>
+      <div class="swatch-strip" aria-label="Цвета и фактуры бетона — нажмите, чтобы увеличить">
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-01.webp')" aria-label="Образец цвета 1 — увеличить"><img src="img/colors/color-01.webp" alt="Образец цвета бетона 1" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-02.webp')" aria-label="Образец цвета 2 — увеличить"><img src="img/colors/color-02.webp" alt="Образец цвета бетона 2" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-03.webp')" aria-label="Образец цвета 3 — увеличить"><img src="img/colors/color-03.webp" alt="Образец цвета бетона 3" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-04.webp')" aria-label="Образец цвета 4 — увеличить"><img src="img/colors/color-04.webp" alt="Образец цвета бетона 4" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-05.webp')" aria-label="Образец цвета 5 — увеличить"><img src="img/colors/color-05.webp" alt="Образец цвета бетона 5" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-06.webp')" aria-label="Образец цвета 6 — увеличить"><img src="img/colors/color-06.webp" alt="Образец цвета бетона 6" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-07.webp')" aria-label="Образец цвета 7 — увеличить"><img src="img/colors/color-07.webp" alt="Образец цвета бетона 7" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-08.webp')" aria-label="Образец цвета 8 — увеличить"><img src="img/colors/color-08.webp" alt="Образец цвета бетона 8" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-09.webp')" aria-label="Образец цвета 9 — увеличить"><img src="img/colors/color-09.webp" alt="Образец цвета бетона 9" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-10.webp')" aria-label="Образец цвета 10 — увеличить"><img src="img/colors/color-10.webp" alt="Образец цвета бетона 10" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-11.webp')" aria-label="Образец цвета 11 — увеличить"><img src="img/colors/color-11.webp" alt="Образец цвета бетона 11" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-12.webp')" aria-label="Образец цвета 12 — увеличить"><img src="img/colors/color-12.webp" alt="Образец цвета бетона 12" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-13.webp')" aria-label="Образец цвета 13 — увеличить"><img src="img/colors/color-13.webp" alt="Образец цвета бетона 13" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-14.webp')" aria-label="Образец цвета 14 — увеличить"><img src="img/colors/color-14.webp" alt="Образец цвета бетона 14" width="36" height="36" loading="lazy"></button>
+        <button type="button" class="swatch-mini" onclick="openLightbox('img/colors/color-15.webp')" aria-label="Образец цвета 15 — увеличить"><img src="img/colors/color-15.webp" alt="Образец цвета бетона 15" width="36" height="36" loading="lazy"></button>
       </div>
-        <p id="paletteNote" class="palette-note" hidden></p>
-      </div>
+      <button type="button" class="samples-link" onclick="requestSamples()" data-goal="samples_click">Заказать образцы</button>
       <div class="chips" id="thickChips" role="group" aria-label="Толщина" hidden></div>
       <div class="chips" id="tagChips" role="group" aria-label="Назначение" hidden></div>
     </div>
     <p id="catCount" class="cat-count" aria-live="polite" hidden></p>
     <div id="tabContents"></div>
     <p class="catalog-cta">Не уверены в количестве? <a href="#calculator">Рассчитайте площадь и стоимость</a></p>
-    <div class="colors-block" id="colors">
-      <div class="colors-head">
-        <h3>Цвета и фактуры бетона</h3>
-        <p>15 образцов окраски и фактуры — точный оттенок подберём и покажем на производстве.</p>
-      </div>
-      <div class="color-gallery" aria-label="Образцы цветов бетона">
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-01.webp')" aria-label="Образец цвета 1"><img src="img/colors/color-01.webp" alt="Образец цвета бетона 1" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-02.webp')" aria-label="Образец цвета 2"><img src="img/colors/color-02.webp" alt="Образец цвета бетона 2" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-03.webp')" aria-label="Образец цвета 3"><img src="img/colors/color-03.webp" alt="Образец цвета бетона 3" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-04.webp')" aria-label="Образец цвета 4"><img src="img/colors/color-04.webp" alt="Образец цвета бетона 4" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-05.webp')" aria-label="Образец цвета 5"><img src="img/colors/color-05.webp" alt="Образец цвета бетона 5" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-06.webp')" aria-label="Образец цвета 6"><img src="img/colors/color-06.webp" alt="Образец цвета бетона 6" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-07.webp')" aria-label="Образец цвета 7"><img src="img/colors/color-07.webp" alt="Образец цвета бетона 7" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-08.webp')" aria-label="Образец цвета 8"><img src="img/colors/color-08.webp" alt="Образец цвета бетона 8" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-09.webp')" aria-label="Образец цвета 9"><img src="img/colors/color-09.webp" alt="Образец цвета бетона 9" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-10.webp')" aria-label="Образец цвета 10"><img src="img/colors/color-10.webp" alt="Образец цвета бетона 10" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-11.webp')" aria-label="Образец цвета 11"><img src="img/colors/color-11.webp" alt="Образец цвета бетона 11" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-12.webp')" aria-label="Образец цвета 12"><img src="img/colors/color-12.webp" alt="Образец цвета бетона 12" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-13.webp')" aria-label="Образец цвета 13"><img src="img/colors/color-13.webp" alt="Образец цвета бетона 13" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-14.webp')" aria-label="Образец цвета 14"><img src="img/colors/color-14.webp" alt="Образец цвета бетона 14" width="120" height="120" loading="lazy"></button>
-        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-15.webp')" aria-label="Образец цвета 15"><img src="img/colors/color-15.webp" alt="Образец цвета бетона 15" width="120" height="120" loading="lazy"></button>
-      </div>
+    <div class="samples-cta">
+      <div><b>Не можете выбрать цвет?</b><span>Привезём образцы — посмотрите фактуру и оттенок вживую.</span></div>
+      <button type="button" class="btn btn-primary" onclick="requestSamples()" data-goal="samples_click">Заказать образцы</button>
     </div>
   </div>
 </section>
@@ -1103,6 +1135,7 @@
     </div>
     <div class="dgrid" id="deliveryGrid"></div>
     <p class="dnote" id="deliveryNote"></p>
+    <div class="delivery-actions"><button type="button" class="btn btn-primary" onclick="requestDelivery()" data-goal="delivery_request">Рассчитать доставку</button><a class="btn ghost" href="tel:+375297575265" data-goal="call_click">Позвонить</a></div>
   </div>
 </section>
 
@@ -1121,6 +1154,7 @@
       <details><summary>Как работает доставка и сколько машин нужно?</summary><p>Мы доставляем по Гродно и области. Калькулятор показывает ориентировочный вес заказа, по нему можно прикинуть количество рейсов. Точную стоимость и сроки подтверждает менеджер.</p></details>
       <details><summary>Как оформить заказ?</summary><p>Выберите плитку в каталоге или калькуляторе, добавьте в корзину и отправьте заявку. Менеджер перезвонит, подтвердит наличие, стоимость и сроки. Можно также позвонить или написать в мессенджер.</p></details>
     </div>
+    <div class="guide-links"><b>Полезные статьи</b><a href="blog/kak-vybrat-tolshchinu-plitki/">Как выбрать толщину плитки</a><a href="blog/skolko-plitki-nuzhno/">Как рассчитать количество</a><a href="blog/podgotovka-osnovaniya/">Подготовка основания</a><a href="blog/skolko-stoit-dvor/">Сколько стоит двор</a><a href="blog/">Все статьи →</a></div>
   </div>
 </section>
 
@@ -1130,6 +1164,30 @@
       <div><div class="eyebrow"><span data-i18n="works-subtitle">ПОРТФОЛИО</span><i></i></div><h2 data-i18n="works-title">Наши работы и реализованные проекты</h2></div>
     </div>
     <div class="works-grid" id="works-grid"></div>
+  </div>
+</section>
+
+<section class="section-light reviews animate-on-scroll" id="reviews">
+  <div class="container">
+    <div class="reviews-head">
+      <div>
+        <h2>Что говорят клиенты</h2>
+        <p>Реальные отзывы с Яндекс.Карт — как есть, без правок и отборов.</p>
+      </div>
+      <div class="rating-box">
+        <div class="rating-score">4,5</div>
+        <div class="rating-meta"><b>Яндекс.Карты</b><span>8 оценок · 5 отзывов</span></div>
+        <a href="https://yandex.by/maps/org/koloritbeton/215052203531/reviews/" target="_blank" rel="noopener noreferrer" data-goal="reviews_click">Все отзывы →</a>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card"><p>«Отличные ребята и качество тротуарной плитки на высшем уровне»</p><footer><b>Денис Писарук</b><span>28 ноября 2025</span></footer></article>
+      <article class="review-card"><p>«продается очень качественная , и крепкая плитка, рекомендую.»</p><footer><b>Андрей Сергей</b><span>26 июля 2022</span></footer></article>
+      <article class="review-card"><p>«Качественная плитка , и большой ассортимент!!»</p><footer><b>Андрей Р.</b><span>19 мая 2022</span></footer></article>
+      <article class="review-card"><p>«Недорого,удобное месторасположение,большой выбор,вежливый персонал.»</p><footer><b>Пряник</b><span>31 июля 2022</span></footer></article>
+      <article class="review-card"><p>«Отличная плитка. Качественно, всем довольны.»</p><footer><b>Наталия Сергей</b><span>24 октября 2022</span></footer></article>
+    </div>
+    <p class="reviews-note">Покупали у нас? <a href="https://yandex.by/maps/org/koloritbeton/215052203531/reviews/" target="_blank" rel="noopener noreferrer" data-goal="reviews_click">Оставьте отзыв на Яндекс.Картах</a> — это помогает другим выбрать материал.</p>
   </div>
 </section>
 
@@ -1217,22 +1275,23 @@
         <a href="https://www.instagram.com/koloritbeton/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://vk.com/koloritbeton" target="_blank" rel="noopener noreferrer">VK</a>
         <a class="msgr viber" id="mViber" href="#" rel="noopener" data-goal="messenger_click">Viber</a>
-        <a class="msgr tg" id="mTg" href="#" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a>
-        <a class="msgr wa" id="mWa" href="#" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>
+        <a class="msgr tg" id="mTg" href="#" target="_blank" rel="noopener noreferrer" data-goal="messenger_click">Telegram</a>
+        <a class="msgr wa" id="mWa" href="#" target="_blank" rel="noopener noreferrer" data-goal="messenger_click">WhatsApp</a>
       </div>
 
       <div class="map-wrapper">
         <iframe referrerpolicy="no-referrer-when-downgrade" title="Карта: Koloritbeton, Гродно" src="https://yandex.by/map-widget/v1/?ll=23.826239%2C53.754207&mode=whatshere&whatshere%5Bpoint%5D=23.826202%2C53.753868&whatshere%5Bzoom%5D=17&z=18.41" width="100%" height="100%" frameborder="0" loading="lazy"></iframe>
       </div>
+      <p class="map-links"><a href="https://yandex.by/maps/org/koloritbeton/215052203531/" target="_blank" rel="noopener noreferrer" data-goal="reviews_click">Мы на Яндекс.Картах — 4,5 ★</a> · <a href="https://yandex.by/maps/org/koloritbeton/215052203531/reviews/" target="_blank" rel="noopener noreferrer" data-goal="reviews_click">Отзывы</a></p>
     </div>
     <div class="contact-form-wrapper">
       <form class="form" id="tgForm">
         <h3 data-i18n="form-title">Оставить заявку</h3>
         <p data-i18n="form-text">Мы свяжемся с вами в ближайшее время</p>
-        <input type="text" id="userName" autocomplete="name" placeholder="Ваше имя" aria-label="Ваше имя" data-i18n-placeholder="form-name" required>
-        <input type="tel" inputmode="tel" autocomplete="tel" id="userPhone" placeholder="+375 (__) ___-__-__" aria-label="Телефон" data-i18n-placeholder="form-phone" required>
+        <input type="text" id="userName" autocomplete="name" placeholder="Ваше имя" aria-label="Ваше имя" data-i18n-placeholder="form-name" required maxlength="80">
+        <input type="tel" inputmode="tel" autocomplete="tel" id="userPhone" placeholder="+375 (__) ___-__-__" aria-label="Телефон" data-i18n-placeholder="form-phone" required maxlength="25">
         <div class="error-hint" id="phoneError" data-i18n="error-phone">Введите номер полностью: +375 (XX) XXX-XX-XX</div>
-        <textarea id="userMsg" rows="3" placeholder="Сообщение" aria-label="Сообщение" data-i18n-placeholder="form-msg"></textarea>
+        <textarea id="userMsg" rows="3" placeholder="Сообщение" aria-label="Сообщение" data-i18n-placeholder="form-msg" maxlength="1000"></textarea>
         <label class="consent"><input type="checkbox" id="consent" required><span>Согласен на обработку персональных данных в соответствии с <a href="#" onclick="openPolicy(event)">политикой конфиденциальности</a></span></label>
         <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
         <button type="submit" class="btn btn-primary" data-i18n="form-button">Отправить заявку</button>
@@ -1246,6 +1305,14 @@
     <p data-i18n="footer-copy">© 2022 Koloritbeton. Все права защищены.</p>
     <a href="#" onclick="openPolicy(event)" data-i18n="footer-policy">Политика конфиденциальности</a>
     <div style="flex-basis:100%;"></div>
+    <nav class="footer-nav" aria-label="Разделы каталога и статьи">
+      <a href="bruschatka/">Брусчатка</a>
+      <a href="plitka/">Тротуарная плитка</a>
+      <a href="bordyury/">Бордюры и водосток</a>
+      <a href="prostupi/">Проступи</a>
+      <a href="paneli/">Фасадные панели</a>
+      <a href="blog/">Статьи</a>
+    </nav>
     <p id="footerLegal" style="flex-basis:100%; font-size:var(--fs-xs); opacity:0.8;"></p>
   </div>
 </footer>
@@ -1280,8 +1347,9 @@
     </div>
     <div style="margin-top: 24px; border-top: 1px solid #eee; padding-top: 24px;">
       <p style="font-weight:700; margin-bottom: 12px; font-size: var(--fs-base);">Оформить заказ:</p>
-      <input type="text" id="cartName" autocomplete="name" placeholder="Ваше имя" required style="margin-bottom: 12px; border: 1px solid #ddd; border-radius: var(--r-sm);">
-      <input type="tel" id="cartPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required style="margin-bottom: 16px; border: 1px solid #ddd; border-radius: var(--r-sm);">
+      <input type="text" id="cartName" autocomplete="name" placeholder="Ваше имя" required maxlength="80" style="margin-bottom: 12px; border: 1px solid #ddd; border-radius: var(--r-sm);">
+      <input type="tel" id="cartPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required maxlength="25" style="margin-bottom: 16px; border: 1px solid #ddd; border-radius: var(--r-sm);">
+<input type="text" id="cartHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
       <div class="error-hint" id="cartPhoneError">Введите номер полностью: +375 (XX) XXX-XX-XX</div>
       <button type="button" class="link-btn" style="display:block; margin:0 auto var(--space-3);" onclick="printQuote('cart')">Скачать смету (PDF)</button>
       <p style="font-size:var(--fs-xs); color:#5f5b55; margin-bottom:12px;">Отправляя заказ, вы соглашаетесь с <a href="#" onclick="openPolicy(event)" style="text-decoration:underline;">политикой конфиденциальности</a>.</p>
@@ -1330,14 +1398,14 @@
     <a class="btn btn-primary" id="csCall" href="tel:+375297575265" data-goal="call_click">Позвонить +375 (29) 757-52-65</a>
     <form id="cbForm" class="cs-form" novalidate>
       <label for="cbPhone">Или оставьте номер — перезвоним</label>
-      <input type="tel" id="cbPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__">
+      <input type="tel" id="cbPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" maxlength="25">
       <select id="cbWhen" aria-label="Когда перезвонить"><option>Как можно скорее</option><option>Сегодня во второй половине дня</option><option>Завтра утром</option></select>
       <input type="text" id="cbHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
       <p class="error-hint" id="cbErr">Введите номер полностью: +375 (XX) XXX-XX-XX</p>
       <p class="cs-consent">Нажимая «Перезвоните мне», вы соглашаетесь с <a href="#" onclick="openPolicy(event)">политикой конфиденциальности</a>.</p>
       <button type="submit" class="btn btn-primary">Перезвоните мне</button>
     </form>
-    <div class="cs-msgr"><a class="msgr viber" id="csViber" href="#" data-goal="messenger_click">Viber</a><a class="msgr tg" id="csTg" href="#" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a><a class="msgr wa" id="csWa" href="#" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a></div>
+    <div class="cs-msgr"><a class="msgr viber" id="csViber" href="#" data-goal="messenger_click">Viber</a><a class="msgr tg" id="csTg" href="#" target="_blank" rel="noopener noreferrer" data-goal="messenger_click">Telegram</a><a class="msgr wa" id="csWa" href="#" target="_blank" rel="noopener noreferrer" data-goal="messenger_click">WhatsApp</a></div>
   </div>
 </div>
 <div id="quotePrint" aria-hidden="true"></div>
@@ -1447,10 +1515,11 @@
 
   const WORKER_URL = "https://koloritbeton-form.djtimoxa94.workers.dev";
 
-  let sending = false;
+  let sending = false, lastSendAt = 0;
   async function sendToTelegram(text, hp = "") {
     if (sending) return false;
-    sending = true;
+    if (Date.now() - lastSendAt < 3000) return false;
+    sending = true; lastSendAt = Date.now();
     const btns = [...document.querySelectorAll('#tgForm button[type="submit"], #cbForm button[type="submit"], button[onclick="submitCartOrder()"]')];
     const labels = btns.map(b => b.innerHTML);
     btns.forEach(b => { b.disabled = true; b.textContent = tr("Отправляем…"); });
@@ -1606,10 +1675,16 @@
       alert("Корзина пуста!");
       return;
     }
-    const name = document.getElementById("cartName").value.trim();
+    const cartHp = document.getElementById("cartHp");
+    if ((cartHp && cartHp.value) || Date.now() - pageLoadedAt < 2000) {
+      document.getElementById("successModal").classList.add("show");
+      closeCartModal();
+      return;
+    }
+    const name = document.getElementById("cartName").value.trim().slice(0, 80);
     const phoneInput = document.getElementById("cartPhone");
     const phoneError = document.getElementById("cartPhoneError");
-    const phone = phoneInput.value.trim();
+    const phone = phoneInput.value.trim().slice(0, 25);
 
     if (!name) {
       alert("Введите ваше имя!");
@@ -1635,7 +1710,7 @@
     });
     text += `\nИтого к оплате: ${(+totalSum.toFixed(2)).toLocaleString('ru-RU')} BYN`;
 
-    const ok = await sendToTelegram(text);
+    const ok = await sendToTelegram(text, cartHp ? cartHp.value : "");
     if (!ok) return;
     track("cart_order");
     cart = [];
@@ -1643,6 +1718,7 @@
     closeCartModal();
     document.getElementById("cartName").value = "";
     document.getElementById("cartPhone").value = "";
+    if (cartHp) cartHp.value = "";
   }
 
   function showToast(msg) {
@@ -1906,7 +1982,7 @@
     $("rowTrucks").hidden = s.trucks == null; if (s.trucks != null) $("resTrucks").textContent = `${s.trucks} (до ${(SETTINGS.truckKg / 1000).toLocaleString("ru-RU")} т)`;
     $("resGoods").innerHTML = `${fmt(s.gross)}${BYN_SVG}`;
     $("rowDiscount").hidden = !s.disc.pct; if (s.disc.pct) $("resDiscount").innerHTML = `−${fmt(s.discount)}${BYN_SVG} (−${s.disc.pct}%, от ${s.disc.from} м²)`;
-    $("resDelivery").innerHTML = s.zone.price === 0 ? "бесплатно" : (typeof s.zone.price === "number" ? `${fmt(s.zone.price)}${BYN_SVG}` : "по запросу");
+    $("resDelivery").innerHTML = s.zone.price === 0 ? "бесплатно" : (typeof s.zone.price === "number" ? `${fmt(s.zone.price)}${BYN_SVG}` : "рассчитаем по адресу");
     $("resCost").innerHTML = `${fmt(s.total)}${BYN_SVG}`;
   }
   function calcToCart() {
@@ -1916,7 +1992,7 @@
   }
   function orderCalc() {
     const s = calcState(); const fmt = (n) => Math.round(n).toLocaleString("ru-RU");
-    const dl = s.zone.price === 0 ? "бесплатно" : (typeof s.zone.price === "number" ? `${fmt(s.zone.price)} BYN` : "по запросу");
+    const dl = s.zone.price === 0 ? "бесплатно" : (typeof s.zone.price === "number" ? `${fmt(s.zone.price)} BYN` : "рассчитаем по адресу");
     $("userMsg").value = `Расчёт из калькулятора: ${s.it.name}, ${s.price[0]}. Площадка ${s.w}×${s.l} м, площадь ${s.area.toFixed(1)} м² (с запасом ${s.totalM.toFixed(1)} м²)` + (s.weight ? `, вес ~${Math.round(s.weight)} кг` : "") + (s.pallets ? `, поддонов ${s.pallets}` : "") + `. Плитка ${fmt(s.gross)} BYN` + (s.disc.pct ? `, скидка за объём −${s.disc.pct}% (−${fmt(s.discount)} BYN)` : "") + `, доставка: ${s.zone.name} — ${dl}. Итого ориентировочно ${fmt(s.total)} BYN.`;
     $("contacts").scrollIntoView({ behavior: "smooth" });
     setTimeout(() => $("userName").focus({ preventScroll: true }), 700);
@@ -1964,7 +2040,7 @@
     const d = SETTINGS.delivery;
     const L = (o, k) => (currentLang === "be" && o[k + "_be"]) ? o[k + "_be"] : o[k];
     const pay = (currentLang === "be" && SETTINGS.payment_be && SETTINGS.payment_be.length) ? SETTINGS.payment_be : SETTINGS.payment;
-    const priceTxt = (p) => p === 0 ? "бесплатно" : (typeof p === "number" ? money(p + " BYN") : "по запросу");
+    const priceTxt = (p) => p === 0 ? "бесплатно" : (typeof p === "number" ? money(p + " BYN") : "рассчитаем по адресу");
     const cards = d.zones.map(z => `<div class="dcard"><h3>${escHtml(L(z, "name"))}</h3><div class="dprice">${priceTxt(z.price)}</div></div>`);
     cards.push(`<div class="dcard"><h3>Погрузка / разгрузка</h3><div class="dprice">${money(escHtml(d.unloading))}</div></div>`);
     cards.push(`<div class="dcard"><h3>Способы оплаты</h3><p>${pay.length ? pay.map(escHtml).join(", ") : "Уточняйте у менеджера по телефону."}</p></div>`);
@@ -2038,42 +2114,6 @@
     if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ldProducts"; document.head.appendChild(el); }
     el.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Каталог Koloritbeton", itemListElement: items });
   }
-
-  /* ---------- интерактивная палитра ---------- */
-  let chosenColor = null;
-  const PALETTE = [
-    { type: "Серый", tint: null }, { type: "Цветной", tint: "#E11D48" }, { type: "Цветной", tint: "#F59E0B" },
-    { type: "Цветной", tint: "#10B981" }, { type: "Цветной", tint: "#3B82F6" }, { type: "Мрамор", tint: null }, { type: "Цветной", tint: "#78350F" }
-  ];
-  const TYPE_ALIASES = { "Серый": ["Серый", "Без окраса"], "Цветной": ["Цветной", "В цвете"], "Мрамор": ["Мрамор"] };
-  function applyColor() {
-    document.querySelectorAll(".color-card").forEach((c, i) => c.classList.toggle("active", !!chosenColor && chosenColor.idx === i));
-    document.querySelectorAll(".card").forEach(card => {
-      const tint = chosenColor && chosenColor.tint;
-      card.style.setProperty("--tint", tint || "transparent");
-      card.classList.toggle("tinted", !!tint);
-      if (chosenColor) {
-        const sel = card.querySelector(".color-select");
-        const o = sel && [...sel.options].find(o => chosenColor.types.includes(o.value));
-        if (o) sel.value = o.value;
-      }
-    });
-    const note = $("paletteNote");
-    if (!chosenColor) { note.hidden = true; return; }
-    note.hidden = false;
-    note.innerHTML = `Выбран цвет: <b>${escHtml(chosenColor.name)}</b> (исполнение «${escHtml(chosenColor.type)}»). Цвет на фото в каталоге условный — подберём точный оттенок при заказе.<a href="#catalog">Смотреть в каталоге</a><button type="button" id="paletteReset">Сбросить</button>`;
-    $("paletteReset").onclick = () => { chosenColor = null; applyColor(); };
-  }
-  document.querySelectorAll(".color-card").forEach((card, i) => {
-    card.setAttribute("role", "button"); card.tabIndex = 0;
-    const pick = () => {
-      const p = PALETTE[i]; if (!p) return;
-      chosenColor = (chosenColor && chosenColor.idx === i) ? null : { idx: i, name: card.querySelector(".color-name").textContent, type: p.type, types: TYPE_ALIASES[p.type], tint: p.tint };
-      applyColor();
-    };
-    card.addEventListener("click", pick);
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
-  });
 
   /* ---------- счётчики ---------- */
   (function () {
@@ -2195,7 +2235,7 @@
     buildFilterChips(); renderCatalog();
     const total = Object.values(data).reduce((a, l) => a + l.length, 0), si = $("statItems");
     si.dataset.count = total; if (si.dataset.done) si.textContent = total;
-    renderWorks(); fillCalc(); renderDelivery(); renderFooter(); renderMessengers(); updateProductSchema(); applyColor();
+    renderWorks(); fillCalc(); renderDelivery(); renderFooter(); renderMessengers(); updateProductSchema();
   }
 
   const catState = { q: "", thick: "", tag: "", sort: "", tab: "" };
@@ -2260,7 +2300,6 @@
     const c = $("catCount"); c.hidden = !filtersActive();
     if (filtersActive()) c.textContent = `Найдено: ${document.querySelectorAll("#tabContents .card").length}`;
     $("catReset").hidden = !(filtersActive() || catState.sort);
-    applyColor();
   }
   function buildFilterChips() {
     const th = new Set(), tg = new Set();
@@ -2303,8 +2342,7 @@
     const color = card.querySelector(".color-select").value;
     const qty = card.querySelector(".qty-input").value;
     const foundPrice = item.prices.find(p => p[0] === color) || item.prices[0];
-    const tinted = chosenColor && chosenColor.types.includes(color) && chosenColor.tint;
-    addToCart(item.name, tinted ? `${color} · ${chosenColor.name}` : color, foundPrice[1], qty, UNIT[category]);
+    addToCart(item.name, color, foundPrice[1], qty, UNIT[category]);
   }
 
   function openProductDetail(category, index, e) {
@@ -2446,11 +2484,48 @@
   });
 
   function openLightbox(src) {
+    const safe = String(src || "").replace(/\\/g, "/");
+    if (!/^img\/[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png)$/i.test(safe)) return;
     const lb = document.createElement("div");
     lb.className = "modal show";
-    lb.innerHTML = `<div class="modal-content" style="padding:0;background:transparent;border:none;max-width:90%;"><img src="${src}" style="width:100%;border-radius:var(--r-md);box-shadow:0 10px 40px rgba(0,0,0,0.5);" loading="lazy"></div>`;
-    lb.onclick = () => lb.remove();
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Просмотр фото");
+    const wrap = document.createElement("div");
+    wrap.className = "modal-content";
+    wrap.style.cssText = "padding:0;background:transparent;border:none;max-width:90%;";
+    const img = document.createElement("img");
+    img.src = safe;
+    img.alt = "Фото Koloritbeton";
+    img.loading = "lazy";
+    img.style.cssText = "width:100%;border-radius:var(--r-md);box-shadow:0 10px 40px rgba(0,0,0,0.5);";
+    wrap.appendChild(img);
+    lb.appendChild(wrap);
+    const close = () => { lb.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    lb.onclick = close;
+    document.addEventListener("keydown", onKey);
     document.body.appendChild(lb);
+  }
+
+  function requestDelivery() {
+    const msg = $("userMsg");
+    if (msg) msg.value = "Хочу рассчитать доставку. Адрес: ______. Объём: ______ м² (или количество поддонов).";
+    const contacts = $("contacts");
+    if (contacts) contacts.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => { const n = $("userName"); if (n) n.focus({ preventScroll: true }); }, 700);
+    showToast("Укажите адрес и объём — посчитаем доставку");
+    track("delivery_request");
+  }
+
+  function requestSamples() {
+    const msg = $("userMsg");
+    if (msg) msg.value = "Хочу заказать образцы плитки. Подскажите, пожалуйста, какие цвета есть и как их получить.";
+    const contacts = $("contacts");
+    if (contacts) contacts.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => { const n = $("userName"); if (n) n.focus({ preventScroll: true }); }, 700);
+    showToast("Оставьте имя и телефон — привезём образцы");
+    track("samples_request");
   }
 
   function openPolicy(e) {
