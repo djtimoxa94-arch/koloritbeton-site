@@ -97,6 +97,7 @@
   </script>
 
   <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/font.css">
   
   <style>
@@ -734,7 +735,15 @@
       --shadow-md: 0 10px 30px rgba(0,0,0,0.10);
       --r-lg: 18px; --r-xl: 26px;
     }
-    body, .btn, button, input, select, textarea { font-family: 'Golos Text', sans-serif; }
+    body, button, input, select, textarea { font-family: 'Golos Text', sans-serif; }
+    h1, h2, h3, .brand-copy b, .btn, .tab-btn, .stat-num, .hero h1, .price-line strong { font-family: 'Unbounded', 'Golos Text', sans-serif; }
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 3.6rem); letter-spacing: -0.02em; line-height: 1.06; max-width: 880px; }
+    h2, .section-intro h2, .works h2, .contact-copy h2, .about-text h2, section h2 { font-size: clamp(1.45rem, 2.2vw + 0.6rem, 2.35rem); letter-spacing: -0.02em; }
+    .btn { font-family: 'Unbounded', 'Golos Text', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0; }
+    .btn b { font-weight: 600; }
+    .tab-btn { font-size: 0.78rem; }
+    .card-body h3 { font-family: 'Unbounded', 'Golos Text', sans-serif; font-size: 0.96rem; letter-spacing: -0.01em; }
+    .stat-num { letter-spacing: -0.02em; }
     ::selection { background: #9c5530; color: #fff; }
     body { letter-spacing: -0.005em; }
     .eyebrow { display: none !important; }
@@ -863,6 +872,19 @@
     .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; overflow:visible; padding:0; margin:0; width:auto; scroll-snap-type:none; touch-action:auto; }
     .product-grid .card { flex:none; width:auto; scroll-snap-align:none; }
     .cat-count { color:#6e6961; font-size:.86rem; margin:0 0 12px; }
+    /* ---- old-site photo transfer: colors + works ---- */
+    .colors-block { margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(23,22,21,.10); }
+    .colors-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+    .colors-head h3 { margin:0; font-size:1.35rem; letter-spacing:-.02em; }
+    .colors-head p { margin:0; color:#6e6961; font-size:.88rem; max-width:58ch; }
+    .color-gallery { display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); gap:10px; }
+    .color-gallery .swatch { padding:6px; border:1px solid rgba(23,22,21,.08); border-radius:12px; background:#faf8f4; cursor:zoom-in; aspect-ratio:1; display:flex; align-items:center; justify-content:center; transition:border-color .2s, transform .2s; }
+    .color-gallery .swatch:hover { border-color:var(--accent-strong); transform:translateY(-2px); }
+    .color-gallery .swatch img { width:100%; height:100%; object-fit:contain; }
+    .work-card { position:relative; cursor:zoom-in; }
+    .work-title { position:absolute; left:14px; bottom:12px; color:#fff; font-size:.8rem; font-weight:600; background:rgba(20,20,19,.55); padding:5px 10px; border-radius:8px; backdrop-filter:blur(6px); }
+    @media (max-width: 900px) { .color-gallery { grid-template-columns:repeat(8, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .color-gallery { grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; } .colors-block { margin-top:30px; } }
     @media (max-width: 1180px) { .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     @media (max-width: 900px) { .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; } .product-grid .card { flex:none; width:auto; } }
     @media (max-width: 600px) {
@@ -1003,6 +1025,29 @@
     <p id="catCount" class="cat-count" aria-live="polite" hidden></p>
     <div id="tabContents"></div>
     <p class="catalog-cta">Не уверены в количестве? <a href="#calculator">Рассчитайте площадь и стоимость</a></p>
+    <div class="colors-block" id="colors">
+      <div class="colors-head">
+        <h3>Цвета и фактуры бетона</h3>
+        <p>15 образцов окраски и фактуры — точный оттенок подберём и покажем на производстве.</p>
+      </div>
+      <div class="color-gallery" aria-label="Образцы цветов бетона">
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-01.webp')" aria-label="Образец цвета 1"><img src="img/colors/color-01.webp" alt="Образец цвета бетона 1" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-02.webp')" aria-label="Образец цвета 2"><img src="img/colors/color-02.webp" alt="Образец цвета бетона 2" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-03.webp')" aria-label="Образец цвета 3"><img src="img/colors/color-03.webp" alt="Образец цвета бетона 3" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-04.webp')" aria-label="Образец цвета 4"><img src="img/colors/color-04.webp" alt="Образец цвета бетона 4" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-05.webp')" aria-label="Образец цвета 5"><img src="img/colors/color-05.webp" alt="Образец цвета бетона 5" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-06.webp')" aria-label="Образец цвета 6"><img src="img/colors/color-06.webp" alt="Образец цвета бетона 6" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-07.webp')" aria-label="Образец цвета 7"><img src="img/colors/color-07.webp" alt="Образец цвета бетона 7" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-08.webp')" aria-label="Образец цвета 8"><img src="img/colors/color-08.webp" alt="Образец цвета бетона 8" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-09.webp')" aria-label="Образец цвета 9"><img src="img/colors/color-09.webp" alt="Образец цвета бетона 9" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-10.webp')" aria-label="Образец цвета 10"><img src="img/colors/color-10.webp" alt="Образец цвета бетона 10" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-11.webp')" aria-label="Образец цвета 11"><img src="img/colors/color-11.webp" alt="Образец цвета бетона 11" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-12.webp')" aria-label="Образец цвета 12"><img src="img/colors/color-12.webp" alt="Образец цвета бетона 12" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-13.webp')" aria-label="Образец цвета 13"><img src="img/colors/color-13.webp" alt="Образец цвета бетона 13" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-14.webp')" aria-label="Образец цвета 14"><img src="img/colors/color-14.webp" alt="Образец цвета бетона 14" width="120" height="120" loading="lazy"></button>
+        <button type="button" class="swatch" onclick="openLightbox('img/colors/color-15.webp')" aria-label="Образец цвета 15"><img src="img/colors/color-15.webp" alt="Образец цвета бетона 15" width="120" height="120" loading="lazy"></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2321,10 +2366,18 @@
   function renderWorks() {
     const grid = document.getElementById("works-grid");
     if(!grid) return;
-    const works = ["work1.jpg", "work2.jpg", "work3.jpg"];
-    grid.innerHTML = works.map((img, index) => `
-      <div class="work-card" onclick="openLightbox('img/${img}')">
-        <img src="img/${img}" alt="Работа ${index+1}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x300/1E293B/94A3B8?text=Фото+${index+1}'">
+    const works = [
+      { img: "work1.jpg", title: "Кремль" },
+      { img: "work2.jpg", title: "Домино" },
+      { img: "work3.jpg", title: "Крымский кирпичик" },
+      { img: "work4.jpg", title: "Греция" },
+      { img: "work5.jpg", title: "Булыжная мостовая" },
+      { img: "work6.jpg", title: "Домино" }
+    ];
+    grid.innerHTML = works.map((w, index) => `
+      <div class="work-card" onclick="openLightbox('img/${w.img}')">
+        <img src="img/${w.img}" alt="Пример работы: ${w.title}, тротуарная плитка Koloritbeton" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden'">
+        <span class="work-title">${w.title}</span>
       </div>
     `).join("");
   }

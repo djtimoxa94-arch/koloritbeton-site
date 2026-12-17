@@ -179,6 +179,7 @@ function page(it, siblings) {
 <meta property="product:price:currency" content="BYN">
 <link rel="icon" href="../../img/logo-128.png" type="image/png">
 <link rel="preload" href="../../assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/font.css">
 <link rel="stylesheet" href="../../assets/product.css">
 <script type="application/ld+json">${JSON.stringify(ld, null, 1)}</script>
