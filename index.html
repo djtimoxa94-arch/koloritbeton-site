@@ -1375,7 +1375,7 @@
         <input type="tel" inputmode="tel" autocomplete="tel" id="userPhone" placeholder="+375 (__) ___-__-__" aria-label="Телефон" data-i18n-placeholder="form-phone" required maxlength="25">
         <div class="error-hint" id="phoneError" data-i18n="error-phone">Введите номер полностью: +375 (XX) XXX-XX-XX</div>
         <textarea id="userMsg" rows="3" placeholder="Сообщение" aria-label="Сообщение" data-i18n-placeholder="form-msg" maxlength="1000"></textarea>
-        <label class="consent"><input type="checkbox" id="consent" required><span>Согласен на обработку персональных данных в соответствии с <a href="#" onclick="openPolicy(event)">политикой конфиденциальности</a></span></label>
+        <label class="consent"><input type="checkbox" id="consent" required><span>Согласен с <a href="privacy/">политикой конфиденциальности</a>, <a href="consent/">согласием на обработку персональных данных</a> и <a href="offer/">условиями оферты</a></span></label>
         <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
         <button type="submit" class="btn btn-primary" data-i18n="form-button">Отправить заявку</button>
       </form>
@@ -1386,7 +1386,9 @@
 <footer>
   <div class="container footer-inner">
     <p data-i18n="footer-copy">© 2022 Koloritbeton. Все права защищены.</p>
-    <a href="#" onclick="openPolicy(event)" data-i18n="footer-policy">Политика конфиденциальности</a>
+    <a href="privacy/" data-i18n="footer-policy">Политика конфиденциальности</a>
+    <a href="consent/">Согласие на обработку данных</a>
+    <a href="offer/">Публичная оферта</a>
     <div style="flex-basis:100%;"></div>
     <nav class="footer-nav" aria-label="Разделы каталога и статьи">
       <a href="bruschatka/">Брусчатка</a>
@@ -1434,8 +1436,10 @@
       <input type="tel" id="cartPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required maxlength="25" style="margin-bottom: 16px; border: 1px solid #ddd; border-radius: var(--r-sm);">
 <input type="text" id="cartHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
       <div class="error-hint" id="cartPhoneError">Введите номер полностью: +375 (XX) XXX-XX-XX</div>
+      <input type="text" id="cartAddress" autocomplete="street-address" placeholder="Адрес доставки (необязательно)" maxlength="200" style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:var(--r-sm); font:inherit;">
+      <textarea id="cartComment" rows="2" placeholder="Комментарий (необязательно)" maxlength="300" style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:var(--r-sm); font:inherit; resize:vertical;"></textarea>
       <button type="button" class="link-btn" style="display:block; margin:0 auto var(--space-3);" onclick="printQuote('cart')">Скачать смету (PDF)</button>
-      <p style="font-size:var(--fs-xs); color:#5f5b55; margin-bottom:12px;">Отправляя заказ, вы соглашаетесь с <a href="#" onclick="openPolicy(event)" style="text-decoration:underline;">политикой конфиденциальности</a>.</p>
+      <label class="cart-consent" style="display:flex; gap:8px; align-items:flex-start; font-size:var(--fs-xs); color:#5f5b55; margin-bottom:12px; text-align:left;"><input type="checkbox" id="cartConsent" required style="width:16px; height:16px; margin-top:2px; flex:none;"><span>Согласен с <a href="privacy/" style="text-decoration:underline;">политикой</a>, <a href="consent/" style="text-decoration:underline;">согласием на обработку данных</a> и <a href="offer/" style="text-decoration:underline;">условиями оферты</a></span></label>
       <button class="btn btn-primary" style="width: 100%;" onclick="submitCartOrder()">Отправить заказ</button>
     </div>
   </div>
@@ -1447,6 +1451,7 @@
       <svg style="width: 36px; height: 36px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
     </div>
     <h2 style="margin-bottom: 12px;">Заявка успешно отправлена!</h2>
+    <p id="successLeadRef" hidden style="margin:0 0 12px; font-family:'Unbounded',sans-serif; font-size:1.02rem; font-weight:600; color:var(--accent-strong);"></p>
     <p style="margin-bottom: 24px; color: #666;">Спасибо за доверие. Наш менеджер свяжется с вами в ближайшее время для уточнения деталей.</p>
     <button class="btn btn-primary" style="width: 100%;" onclick="closeSuccessModal(event)">Отлично</button>
   </div>
@@ -1459,20 +1464,6 @@
   </div>
 </div>
 
-<div class="modal" id="policyModal" role="dialog" aria-modal="true" onclick="closePolicy(event)">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <button type="button" class="modal-close" aria-label="Закрыть" onclick="closePolicy(event)">&times;</button>
-    <h2 data-i18n="modal-policy-title">Политика конфиденциальности</h2>
-    <p style="font-size:var(--fs-xs); color:#5f5b55; margin-bottom:16px;">В соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных»</p>
-    <p><b>1. Общие положения</b><br>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта «Koloritbeton».</p>
-    <p><b>2. Цели обработки данных</b><br>Обработка персональных данных (имя, номер телефона) осуществляется исключительно с целью обратной связи и оформления заказов.</p>
-    <p><b>3. Контакты Оператора:</b><br>г. Гродно, Гожская ул., 2А<br>Телефон: +375 (29) 757-52-65<br>УНП: 591299505</p>
-    <p><b>4. Срок хранения</b><br>Персональные данные хранятся не дольше, чем это необходимо для обработки обращения и исполнения заказа, и удаляются или обезличиваются по достижении этих целей.</p>
-    <p><b>5. Права субъекта данных</b><br>Вы вправе получить информацию об обработке своих данных, требовать их изменения или удаления, а также отозвать согласие на обработку.</p>
-    <p><b>6. Отзыв согласия</b><br>Для отзыва согласия или обращения по вопросам обработки данных свяжитесь с нами по телефону +375 (29) 757-52-65. Мы рассмотрим обращение в срок, установленный законодательством.</p>
-  </div>
-</div>
-
 <div class="modal" id="contactSheet" role="dialog" aria-modal="true" aria-labelledby="csTitle">
   <div class="modal-content cs-content">
     <button type="button" class="modal-close" aria-label="Закрыть" data-close>&times;</button>
@@ -1481,11 +1472,12 @@
     <a class="btn btn-primary" id="csCall" href="tel:+375297575265" data-goal="call_click">Позвонить +375 (29) 757-52-65</a>
     <form id="cbForm" class="cs-form" novalidate>
       <label for="cbPhone">Или оставьте номер — перезвоним</label>
+      <input type="text" id="cbName" autocomplete="name" placeholder="Ваше имя (необязательно)" maxlength="80" style="margin-bottom:10px;">
       <input type="tel" id="cbPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" maxlength="25">
       <select id="cbWhen" aria-label="Когда перезвонить"><option>Как можно скорее</option><option>Сегодня во второй половине дня</option><option>Завтра утром</option></select>
       <input type="text" id="cbHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
       <p class="error-hint" id="cbErr">Введите номер полностью: +375 (XX) XXX-XX-XX</p>
-      <p class="cs-consent">Нажимая «Перезвоните мне», вы соглашаетесь с <a href="#" onclick="openPolicy(event)">политикой конфиденциальности</a>.</p>
+      <p class="cs-consent">Нажимая «Перезвоните мне», вы соглашаетесь с <a href="privacy/">политикой конфиденциальности</a> и <a href="consent/">согласием на обработку персональных данных</a>.</p>
       <button type="submit" class="btn btn-primary">Перезвоните мне</button>
     </form>
     <div class="cs-msgr"><a class="msgr viber" id="csViber" href="#" data-goal="messenger_click">Viber</a><a class="msgr tg" id="csTg" href="#" target="_blank" rel="noopener noreferrer" data-goal="messenger_click">Telegram</a><a class="msgr wa" id="csWa" href="#" target="_blank" rel="noopener noreferrer" data-goal="messenger_click">WhatsApp</a></div>
@@ -1597,11 +1589,77 @@
   let catOrder = Object.keys(CATS);
 
   const WORKER_URL = "https://koloritbeton-form.djtimoxa94.workers.dev";
+  const UTM = (() => {
+    try {
+      const p = new URLSearchParams(location.search), u = {};
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(k => { const v = p.get(k); if (v) u[k.replace("utm_", "")] = String(v).slice(0, 80); });
+      return u;
+    } catch (e) { return {}; }
+  })();
+  const LEAD_TITLES = { cart: "🟠 НОВЫЙ ЗАКАЗ", product: "📦 ЗАЯВКА С ТОВАРНОЙ СТРАНИЦЫ", callback: "📞 ПЕРЕЗВОНИТЬ", contact: "✉️ СООБЩЕНИЕ С САЙТА" };
+  function leadNow() {
+    try {
+      const p = Object.fromEntries(new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Minsk", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+      return `${p.day}.${p.month}.${p.year}, ${p.hour}:${p.minute} · Минск`;
+    } catch (e) { return new Date().toLocaleString("ru-RU"); }
+  }
+  function makeLeadRef() {
+    try {
+      const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Minsk", year: "2-digit", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+      let rnd = "00";
+      try { const a = new Uint8Array(2); crypto.getRandomValues(a); rnd = [...a].map(x => x.toString(36).padStart(2, "0")).join("").slice(0, 2).toUpperCase(); } catch (e) { rnd = String(Math.floor(Math.random() * 99)).padStart(2, "0"); }
+      return `KB-${p.year}${p.month}${p.day}-${p.hour}${p.minute}-${rnd}`;
+    } catch (e) { return "KB-" + Date.now().toString(36).toUpperCase(); }
+  }
+  function makeSubmissionId() {
+    try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  function leadSource() {
+    let tz = "Europe/Minsk";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+    return { page: (location.pathname || "/") + (location.search || ""), referrer: document.referrer ? document.referrer.slice(0, 200) : "", utm: UTM, timezone: tz, language: document.documentElement.lang || "ru" };
+  }
+  function moneyNum(n) { n = Number(n) || 0; return n.toLocaleString("ru-RU", { maximumFractionDigits: 2 }); }
+  function pluralPos(n) { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? "позиция" : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? "позиции" : "позиций"); }
+  function buildLeadText(d) {
+    const out = [];
+    out.push(`${LEAD_TITLES[d.type] || "✉️ ЗАЯВКА С САЙТА"} · ${d.leadRef}`);
+    if (d.type === "cart") out.push(`Корзина · ${d.items.length} ${pluralPos(d.items.length)}`);
+    else if (d.type === "product") out.push("Товарная страница");
+    else if (d.type === "callback") out.push("Обратный звонок");
+    else out.push("Обратная связь");
+    out.push("");
+    if (d.name) out.push(d.name);
+    if (d.phone) out.push(d.phone);
+    if (d.address) out.push(`Адрес: ${d.address}`);
+    if (d.type === "cart" || d.type === "product") {
+      out.push("");
+      d.items.forEach((it, i) => {
+        out.push(`${d.type === "cart" ? (i + 1) + ". " : ""}${it.name}${it.variant ? " · " + it.variant : ""} — ${it.qty} ${it.unit} × ${moneyNum(it.price)} BYN = ${moneyNum(it.sum)} BYN${it.discount ? ` (скидка −${it.discount}%)` : ""}`);
+      });
+      out.push("");
+      out.push(`${d.type === "cart" ? "Итого" : "Ориентировочно"}: ${moneyNum(d.total)} BYN`);
+    }
+    if (d.type === "callback" && d.when) { out.push(""); out.push(`Когда: ${d.when}`); }
+    if (d.comment) { out.push(""); out.push(d.type === "contact" ? `«${d.comment}»` : `Комментарий: «${d.comment}»`); }
+    out.push("");
+    out.push(`Источник: ${d.source && d.source.page ? d.source.page : "/"}`);
+    if (d.source && d.source.utm && Object.keys(d.source.utm).length) out.push(`UTM: ${Object.entries(d.source.utm).map(([k, v]) => k + "=" + v).join(", ")}`);
+    out.push(d.time || leadNow());
+    return out.filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
+  }
+  function setSuccessLeadRef(ref) {
+    const el = document.getElementById("successLeadRef");
+    if (!el) return;
+    el.textContent = ref ? `Заявка № ${ref}` : "";
+    el.hidden = !ref;
+  }
 
   let sending = false, lastSendAt = 0;
-  async function sendToTelegram(text, hp = "") {
+  async function sendToTelegram(text, hp = "", data = null) {
     if (sending) return false;
-    if (Date.now() - lastSendAt < 3000) return false;
+    if (Date.now() - lastSendAt < 2500) return false;
     sending = true; lastSendAt = Date.now();
     const btns = [...document.querySelectorAll('#tgForm button[type="submit"], #cbForm button[type="submit"], button[onclick="submitCartOrder()"]')];
     const labels = btns.map(b => b.innerHTML);
@@ -1610,9 +1668,11 @@
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, hp })
+        body: JSON.stringify({ text, hp, data, leadRef: (data && data.leadRef) || "", submissionId: (data && data.submissionId) || "" })
       });
       if (!res.ok) throw new Error("send failed");
+      let out = null; try { out = await res.json(); } catch (e) {}
+      setSuccessLeadRef((out && out.leadRef) || (data && data.leadRef) || "");
       document.getElementById("successModal").classList.add("show");
       return true;
     } catch (e) {
@@ -1760,6 +1820,7 @@
     }
     const cartHp = document.getElementById("cartHp");
     if ((cartHp && cartHp.value) || Date.now() - pageLoadedAt < 2000) {
+      setSuccessLeadRef("");
       document.getElementById("successModal").classList.add("show");
       closeCartModal();
       return;
@@ -1768,9 +1829,13 @@
     const phoneInput = document.getElementById("cartPhone");
     const phoneError = document.getElementById("cartPhoneError");
     const phone = phoneInput.value.trim().slice(0, 25);
+    const address = ($("cartAddress") ? $("cartAddress").value.trim().slice(0, 200) : "");
+    const comment = ($("cartComment") ? $("cartComment").value.trim().slice(0, 300) : "");
+    const consent = $("cartConsent");
 
     if (!name) {
       alert("Введите ваше имя!");
+      document.getElementById("cartName").focus();
       return;
     }
 
@@ -1783,17 +1848,28 @@
       phoneInput.classList.remove("error");
       phoneError.style.display = "none";
     }
+    if (consent && !consent.checked) {
+      alert("Подтвердите согласие с политикой, согласием на обработку данных и условиями оферты.");
+      consent.focus();
+      return;
+    }
 
-    let text = `Заказ из корзины:\nИмя: ${name}\nТелефон: ${phone}\n\nСостав заказа:\n`;
+    const items = [];
     let totalSum = 0;
-    cart.forEach((item, idx) => {
-      const d = discountOf(findItem(item.name), item.qty), sum = item.priceNum * item.qty * (1 - d.pct / 100);
+    cart.forEach(item => {
+      const d = discountOf(findItem(item.name), item.qty), sum = +(item.priceNum * item.qty * (1 - d.pct / 100)).toFixed(2);
       totalSum += sum;
-      text += `${idx+1}. ${item.name} (${item.color}) — ${item.qty} ${item.unit} × ${item.priceStr}` + (d.pct ? `, скидка −${d.pct}%` : "") + ` = ${+sum.toFixed(2)} BYN\n`;
+      items.push({ name: item.name, variant: item.color, qty: item.qty, unit: item.unit, price: +item.priceNum, sum, discount: d.pct || 0 });
     });
-    text += `\nИтого к оплате: ${(+totalSum.toFixed(2)).toLocaleString('ru-RU')} BYN`;
+    const data = {
+      v: 1, type: "cart", leadRef: makeLeadRef(), submissionId: makeSubmissionId(),
+      name, phone, address, comment, items, total: +totalSum.toFixed(2),
+      source: leadSource(), consent: true, formStartedAt: pageLoadedAt
+    };
+    data.time = leadNow();
+    const text = buildLeadText(data);
 
-    const ok = await sendToTelegram(text, cartHp ? cartHp.value : "");
+    const ok = await sendToTelegram(text, cartHp ? cartHp.value : "", data);
     if (!ok) return;
     track("cart_order");
     cart = [];
@@ -1801,6 +1877,9 @@
     closeCartModal();
     document.getElementById("cartName").value = "";
     document.getElementById("cartPhone").value = "";
+    if ($("cartAddress")) $("cartAddress").value = "";
+    if ($("cartComment")) $("cartComment").value = "";
+    if (consent) consent.checked = false;
     if (cartHp) cartHp.value = "";
   }
 
@@ -2174,12 +2253,18 @@
   setupPhoneMask($("cbPhone"));
   $("cbForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const phone = $("cbPhone").value;
-    if ($("cbHp").value || Date.now() - pageLoadedAt < 2000) { $("contactSheet").classList.remove("show"); $("successModal").classList.add("show"); return; }
+    const phone = $("cbPhone").value.trim().slice(0, 25);
+    if ($("cbHp").value || Date.now() - pageLoadedAt < 2000) { setSuccessLeadRef(""); $("contactSheet").classList.remove("show"); $("successModal").classList.add("show"); return; }
     $("cbErr").style.display = validatePhone(phone) ? "none" : "block";
     if (!validatePhone(phone)) { $("cbPhone").focus(); return; }
-    const text = `Заказ обратного звонка:\nТелефон: ${phone}\nКогда: ${$("cbWhen").value}\n${openStatus().text}`;
-    const ok = await sendToTelegram(text, $("cbHp").value);
+    const name = $("cbName") ? $("cbName").value.trim().slice(0, 80) : "";
+    const data = {
+      v: 1, type: "callback", leadRef: makeLeadRef(), submissionId: makeSubmissionId(),
+      name, phone, when: $("cbWhen").value, comment: "", items: [], total: 0,
+      source: leadSource(), consent: true, formStartedAt: pageLoadedAt
+    };
+    data.time = leadNow();
+    const ok = await sendToTelegram(buildLeadText(data), $("cbHp").value, data);
     if (ok) { track("callback_submit"); $("contactSheet").classList.remove("show"); $("cbForm").reset(); }
   });
 
@@ -2557,13 +2642,19 @@
       phoneError.style.display = "none";
     }
 
-    if ($("hp").value || Date.now() - pageLoadedAt < 2000) { $("successModal").classList.add("show"); this.reset(); return; }
-    const name = document.getElementById("userName").value;
-    const phone = phoneInput.value;
-    const msg = document.getElementById("userMsg").value;
-    let text = `Новая заявка с сайта:\nИмя: ${name}\nТелефон: ${phone}`;
-    if (msg.trim()) text += `\nСообщение: ${msg}`;
-    const ok = await sendToTelegram(text, $("hp").value);
+    const name = document.getElementById("userName").value.trim().slice(0, 80);
+    if (!name) { document.getElementById("userName").focus(); return; }
+    if ($("consent") && !$("consent").checked) { alert("Подтвердите согласие с политикой, согласием на обработку данных и условиями оферты."); $("consent").focus(); return; }
+    if ($("hp").value || Date.now() - pageLoadedAt < 2000) { setSuccessLeadRef(""); $("successModal").classList.add("show"); this.reset(); return; }
+    const phone = phoneInput.value.trim().slice(0, 25);
+    const msg = document.getElementById("userMsg").value.trim().slice(0, 1000);
+    const data = {
+      v: 1, type: "contact", leadRef: makeLeadRef(), submissionId: makeSubmissionId(),
+      name, phone, comment: msg, items: [], total: 0,
+      source: leadSource(), consent: true, formStartedAt: pageLoadedAt
+    };
+    data.time = leadNow();
+    const ok = await sendToTelegram(buildLeadText(data), $("hp").value, data);
     if (ok) { track("form_submit"); this.reset(); }
   });
 
@@ -2611,16 +2702,6 @@
     setTimeout(() => { const n = $("userName"); if (n) n.focus({ preventScroll: true }); }, 700);
     showToast("Оставьте имя и телефон — договоримся о визите");
     track("visit_request");
-  }
-
-  function openPolicy(e) {
-    if(e) e.preventDefault();
-    document.getElementById("policyModal").classList.add("show");
-  }
-  function closePolicy(e) {
-    if (e.target.id === 'policyModal' || e.target.classList.contains('modal-close')) {
-      document.getElementById("policyModal").classList.remove("show");
-    }
   }
 
   const scrollTopBtn = document.getElementById("scrollTop");

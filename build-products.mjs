@@ -289,10 +289,12 @@ function page(it, siblings) {
       <input type="text" id="orderName" autocomplete="name" required maxlength="80">
       <label for="orderPhone">Телефон</label>
       <input type="tel" id="orderPhone" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required maxlength="25">
+      <label for="orderAddress">Адрес доставки (необязательно)</label>
+      <input type="text" id="orderAddress" autocomplete="street-address" maxlength="200" placeholder="Город, улица, дом">
       <label for="orderComment">Комментарий</label>
-      <textarea id="orderComment" rows="2" placeholder="Адрес, сроки, пожелания" maxlength="500"></textarea>
+      <textarea id="orderComment" rows="2" placeholder="Сроки, пожелания" maxlength="500"></textarea>
       <p class="order-summary" id="orderSummary"></p>
-      <label class="consent"><input type="checkbox" id="orderConsent" required><span>Согласен на обработку персональных данных</span></label>
+      <label class="consent"><input type="checkbox" id="orderConsent" required><span>Согласен с <a href="../../privacy/" target="_blank" rel="noopener">политикой</a>, <a href="../../consent/" target="_blank" rel="noopener">согласием на обработку данных</a> и <a href="../../offer/" target="_blank" rel="noopener">условиями оферты</a></span></label>
       <input type="text" id="orderHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
       <button type="submit" class="btn primary">Отправить заявку</button>
       <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
@@ -337,6 +339,7 @@ function page(it, siblings) {
   <div class="wrap ftr-in">
     <p>© 2022–${new Date().getFullYear()} Koloritbeton · УНП 591299505 · г. Гродно, Гожская ул., 2А</p>
     <p><a href="tel:+375297575265">+375 (29) 757-52-65</a> · <a href="../../blog/">Статьи</a> · <a href="../../#contacts">Контакты</a></p>
+    <p><a href="../../privacy/">Политика конфиденциальности</a> · <a href="../../consent/">Согласие на обработку данных</a> · <a href="../../offer/">Публичная оферта</a></p>
   </div>
 </footer>
 
@@ -349,6 +352,27 @@ function page(it, siblings) {
   var WORKER_URL = "https://koloritbeton-form.djtimoxa94.workers.dev";
   var formLoadedAt = Date.now();
   var bynHtml = document.querySelector('#sum svg').outerHTML;
+  var UTM = (function(){ try { var p = new URLSearchParams(location.search), u = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ var v = p.get(k); if (v) u[k.replace('utm_','')] = String(v).slice(0,80); }); return u; } catch(e){ return {}; } })();
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function minskParts(){ var o = {}; new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Minsk',year:'2-digit',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){ o[x.type]=x.value; }); return o; }
+  function minskNow(){ var o = {}; new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Minsk',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){ o[x.type]=x.value; }); return o.day + '.' + o.month + '.' + o.year + ', ' + o.hour + ':' + o.minute + ' · Минск'; }
+  function makeLeadRef(){ var p = minskParts(), rnd = '00'; try { var a = new Uint8Array(2); crypto.getRandomValues(a); rnd = Array.prototype.map.call(a, function(x){ return x.toString(36).padStart(2,'0'); }).join('').slice(0,2).toUpperCase(); } catch(e){ rnd = String(Math.floor(Math.random()*99)).padStart(2,'0'); } return 'KB-' + p.year + p.month + p.day + '-' + p.hour + p.minute + '-' + rnd; }
+  function makeSubmissionId(){ try { if (crypto.randomUUID) return crypto.randomUUID(); } catch(e){} return 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10); }
+  function leadSource(){ var tz = 'Europe/Minsk'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch(e){} return { page: (location.pathname || '/') + (location.search || ''), referrer: document.referrer ? document.referrer.slice(0,200) : '', utm: UTM, timezone: tz, language: document.documentElement.lang || 'ru' }; }
+  function moneyNum(n){ n = Number(n) || 0; return n.toLocaleString('ru-RU', { maximumFractionDigits: 2 }); }
+  function buildProductText(d){
+    var out = ['📦 ЗАЯВКА С ТОВАРНОЙ СТРАНИЦЫ · ' + d.leadRef, 'Товарная страница', ''];
+    if (d.name) out.push(d.name);
+    if (d.phone) out.push(d.phone);
+    if (d.address) out.push('Адрес: ' + d.address);
+    var it = d.items[0];
+    out.push('', it.name + (it.variant ? ' · ' + it.variant : '') + ' — ' + it.qty + ' ' + it.unit + ' × ' + moneyNum(it.price) + ' BYN = ' + moneyNum(it.sum) + ' BYN', '', 'Ориентировочно: ' + moneyNum(d.total) + ' BYN');
+    if (d.comment) out.push('', 'Комментарий: «' + d.comment + '»');
+    out.push('', 'Источник: ' + (d.source && d.source.page ? d.source.page : '/'));
+    if (d.source && d.source.utm && Object.keys(d.source.utm).length) out.push('UTM: ' + Object.keys(d.source.utm).map(function(k){ return k + '=' + d.source.utm[k]; }).join(', '));
+    out.push(d.time || minskNow());
+    return out.filter(function(x,i,a){ return !(x === '' && a[i-1] === ''); }).join('\\n');
+  }
   function fmt(n){ return n.toLocaleString('ru-RU').replace(/\\u00A0/g,' '); }
   function num(n){ return n.toLocaleString('ru-RU',{maximumFractionDigits:1}); }
   var current = 0;
@@ -415,25 +439,30 @@ function page(it, siblings) {
     if (!name) { status.textContent = 'Укажите имя.'; nameEl.focus(); return; }
     if (digits.length !== 12 || digits.indexOf('375') !== 0) { status.textContent = 'Укажите телефон в формате +375 (XX) XXX-XX-XX.'; phoneEl.focus(); return; }
     if (!(qty > 0)) { status.textContent = 'Укажите количество.'; orderQty.focus(); return; }
-    if (consent && !consent.checked) { status.textContent = 'Нужно согласие на обработку персональных данных.'; consent.focus(); return; }
+    if (consent && !consent.checked) { status.textContent = 'Подтвердите согласие с политикой, согласием на обработку данных и условиями оферты.'; consent.focus(); return; }
     var price = chosenPrice();
     var sum = Math.round(qty * price * 100) / 100;
+    var addressEl = document.getElementById('orderAddress');
+    var address = addressEl ? addressEl.value.trim().slice(0, 200) : '';
     var comment = document.getElementById('orderComment').value.trim().slice(0, 500);
-    var text = 'Заявка с товарной страницы:\\n' +
-      'Товар: ' + productName + ' (' + productSpecs + ')\\n' +
-      'Исполнение: ' + prices[current].variant + '\\n' +
-      'Количество: ' + qty + ' ' + unit + '\\n' +
-      'Цена за ' + unit + ': ' + price + ' BYN\\n' +
-      'Ориентировочно: ' + sum + ' BYN\\n' +
-      'Имя: ' + name + '\\nТелефон: ' + phone +
-      (comment ? '\\nКомментарий: ' + comment : '');
+    var leadRef = makeLeadRef(), submissionId = makeSubmissionId();
+    var data = {
+      v: 1, type: 'product', leadRef: leadRef, submissionId: submissionId,
+      name: name, phone: phone, address: address, comment: comment,
+      items: [{ name: productName, variant: prices[current].variant, qty: qty, unit: unit, price: price, sum: sum, discount: 0 }],
+      total: sum, source: leadSource(), consent: true, formStartedAt: formLoadedAt
+    };
+    data.time = minskNow();
+    var text = buildProductText(data);
     btn.disabled = true; var old = btn.textContent; btn.textContent = 'Отправляем…';
     try {
-      var res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, hp: hp ? hp.value : '' }) });
+      var res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, hp: hp ? hp.value : '', data: data, leadRef: leadRef, submissionId: submissionId }) });
       if (!res.ok) throw new Error('send failed');
+      var out = null; try { out = await res.json(); } catch (e) {}
+      var finalRef = (out && out.leadRef) || leadRef;
       try { localStorage.setItem('kb_order_ts', String(Date.now())); } catch (err) {}
       status.className = 'form-status ok';
-      status.textContent = 'Заявка отправлена! Менеджер свяжется с вами в рабочее время.';
+      status.textContent = 'Заявка № ' + finalRef + ' отправлена! Менеджер свяжется с вами в рабочее время.';
       form.reset();
       setVariant(current);
     } catch (err) {
